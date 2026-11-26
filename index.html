@@ -89,6 +89,15 @@ input[type=checkbox]{width:auto;transform:scale(1.4);margin:0 4px;accent-color:v
 .brandrow #q{flex:1;min-width:0;font-size:1.05rem}
 .impo{flex:0 0 auto;width:46px;padding:0;display:inline-flex;align-items:center;justify-content:center}
 .impo svg{width:24px;height:24px}
+.undo{background:#1c7ed6;border-color:#1c7ed6;color:#fff;-webkit-touch-callout:none;user-select:none;touch-action:manipulation}
+.undo:hover{background:#1971c2;border-color:#1971c2}.undo.off{opacity:.5}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);opacity:0;pointer-events:none;z-index:99;background:#1F2A35;color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 24px);transition:.25s}
+#toast.on{opacity:1;transform:translateX(-50%);pointer-events:auto}
+#toast button{background:#1c7ed6;border-color:#1c7ed6;color:#fff;padding:6px 12px;white-space:nowrap}
+.hi{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--bd)}
+.hi:last-child{border-bottom:0}.hi-t{font-family:var(--fm);font-size:.85rem;color:var(--mu);min-width:92px;padding-top:2px}
+.hi-b{flex:1;min-width:0}.hi-b strong{cursor:pointer}.hi-d{color:var(--mu);overflow-wrap:anywhere}.hi button{white-space:nowrap}
+.hi.dn{opacity:.5}.hi.dn .hi-b{text-decoration:line-through}
 .sec-h .sord{margin-left:auto;margin-right:12px;padding:0;width:30px;height:30px;background:none;border:0;box-shadow:none;color:var(--tx);display:inline-flex;align-items:center;justify-content:center}
 .sec-h .sord svg{width:28px;height:28px}
 .sec-h:has(.sord){display:flex;align-items:center;gap:8px}
@@ -511,7 +520,7 @@ details>summary{cursor:pointer}
 </style>
 </head>
 <body>
-<div id="bar"><div class="tape" aria-hidden="true"></div><div class="wrapbar"><div class="brandrow"><div class="brand" id="brand" title="Torna ai lavori"><i class="bw">Gestionale </i><span>EDG</span></div><button type="button" id="ver" class="ver" title="Versione dell'app"></button><div class="qwrap"><input id="q" type="search" placeholder="Cerca: nome, telefono o targa…" autocomplete="off"><button type="button" id="impo" class="impo" title="Impostazioni" aria-label="Impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.3 1.5h3.4l.5 2.7c.7.2 1.4.5 2 .9l2.3-1.6 2.4 2.4-1.6 2.3c.4.6.7 1.3.9 2l2.7.5v3.4l-2.7.5c-.2.7-.5 1.4-.9 2l1.6 2.3-2.4 2.4-2.3-1.6c-.6.4-1.3.7-2 .9l-.5 2.7h-3.4l-.5-2.7c-.7-.2-1.4-.5-2-.9l-2.3 1.6-2.4-2.4 1.6-2.3c-.4-.6-.7-1.3-.9-2l-2.7-.5v-3.4l2.7-.5c.2-.7.5-1.4.9-2L3.5 5.9l2.4-2.4 2.3 1.6c.6-.4 1.3-.7 2-.9zM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z"/></svg></button></div><span id="sync" class="sync" hidden></span><button type="button" id="installa" class="tema p" hidden>Installa app</button><button type="button" id="tema" class="tema" title="Cambia tema"></button><button type="button" id="utente" class="tema" hidden>Esci</button></div><div id="newbox"></div></div></div>
+<div id="bar"><div class="tape" aria-hidden="true"></div><div class="wrapbar"><div class="brandrow"><div class="brand" id="brand" title="Torna ai lavori"><i class="bw">Gestionale </i><span>EDG</span></div><button type="button" id="ver" class="ver" title="Versione dell'app"></button><div class="qwrap"><input id="q" type="search" placeholder="Cerca: nome, telefono o targa…" autocomplete="off"><button type="button" id="impo" class="impo" title="Impostazioni" aria-label="Impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.3 1.5h3.4l.5 2.7c.7.2 1.4.5 2 .9l2.3-1.6 2.4 2.4-1.6 2.3c.4.6.7 1.3.9 2l2.7.5v3.4l-2.7.5c-.2.7-.5 1.4-.9 2l1.6 2.3-2.4 2.4-2.3-1.6c-.6.4-1.3.7-2 .9l-.5 2.7h-3.4l-.5-2.7c-.7-.2-1.4-.5-2-.9l-2.3 1.6-2.4-2.4 1.6-2.3c-.4-.6-.7-1.3-.9-2l-2.7-.5v-3.4l2.7-.5c.2-.7.5-1.4.9-2L3.5 5.9l2.4-2.4 2.3 1.6c.6-.4 1.3-.7 2-.9zM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z"/></svg></button><button type="button" id="undo" class="impo undo" title="Annulla l'ultima azione (tieni premuto: cronologia)" aria-label="Annulla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button></div><span id="sync" class="sync" hidden></span><button type="button" id="installa" class="tema p" hidden>Installa app</button><button type="button" id="tema" class="tema" title="Cambia tema"></button><button type="button" id="utente" class="tema" hidden>Esci</button></div><div id="newbox"></div></div></div>
 <main id="app"></main>
 <script>
 (function(){
@@ -537,7 +546,8 @@ function backup(){var b=new Blob([JSON.stringify({tipo:"backup-officina",version
 function restore(f){var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result),cl,pv=null;if(Array.isArray(d))cl=d;else if(d&&Array.isArray(d.clienti)){cl=d.clienti;pv=Array.isArray(d.preventivi)?d.preventivi:[]}else throw 0;if(confirm("Ripristinare il backup? I dati attuali verranno sostituiti ("+cl.length+" clienti"+(pv?" e "+pv.length+" preventivi":"")+" nel file).")){S.clients=cl;if(pv)S.prev=pv;if(!Array.isArray(d)&&d.impostazioni&&typeof d.impostazioni=="object"){S.off=d.impostazioni;persistOff()}if(!Array.isArray(d)&&Array.isArray(d.ordini)){S.ordini=d.ordini;persistOr()}S.sel=null;S.view=null;S.pv=null;persist();persistPv();render()}}catch(e){alert("File di backup non valido.")}};r.readAsText(f)}
 
 function phoneKey(s){var d=digits(s);if(d.indexOf("0039")==0)d=d.slice(4);else if(d.length>10&&d.indexOf("39")==0)d=d.slice(2);return d}
-function openClient(c){S.view=null;S.pv=null;S.sel=c.id;S.tab=((c.monopattini||[])[0]||{}).id||null;S.adding=false;S.q="";S.all=false;render()}
+function openClient(c){S.fromRep=null;S.view=null;S.pv=null;S.sel=c.id;S.tab=((c.monopattini||[])[0]||{}).id||null;S.adding=false;S.q="";S.all=false;render()}
+function CERCA(){var c=(S.off&&S.off.cerca)||{};return{nome:c.nome!==false,tel:c.tel!==false,targa:c.targa!==false}}
 function tnorm(s){return String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"")}
 function targaHits(q){var t=tnorm(q),R=[];if(t.length<2)return R;S.clients.forEach(function(c){(c.monopattini||[]).forEach(function(m){if(m.targa&&tnorm(m.targa).indexOf(t)>-1)R.push({c:c,m:m})})});return R.sort(function(a,b){return tnorm(a.m.targa)==t?-1:tnorm(b.m.targa)==t?1:0})}
 function clientList(list){
@@ -561,9 +571,9 @@ function home(){
   var q=S.q,nq=norm(q),dq=digits(q),search=!!q.trim();
   var out=[h("div",{class:"row",style:"margin-bottom:12px"},[h("button",{onclick:function(){S.all=!S.all;S.q="";render()}},[S.all?"← Lavori":"Clienti"]),h("button",{onclick:function(){S.view="pv";S.pv=null;S.all=false;render()}},["Preventivi ("+S.prev.length+")"]),h("button",{onclick:function(){S.view="rep";S.all=false;render();window.scrollTo(0,0)}},["Report consegne"])])];
   if(search||S.all){
-    var hasLet=/[a-z]/i.test(q);
-    var list=S.clients.filter(function(c){if(!search)return true;return norm(c.nome).indexOf(nq)>-1||(!hasLet&&dq&&digits(c.telefono).indexOf(dq)>-1)}).sort(function(a,b){return norm(lab(a))<norm(lab(b))?-1:1});
-    var th=search?targaHits(q):[];
+    var hasLet=/[a-z]/i.test(q),CF=CERCA();
+    var list=S.clients.filter(function(c){if(!search)return true;return (CF.nome&&norm(c.nome).indexOf(nq)>-1)||(CF.tel&&!hasLet&&dq&&digits(c.telefono).indexOf(dq)>-1)}).sort(function(a,b){return norm(lab(a))<norm(lab(b))?-1:1});
+    var th=search&&CF.targa?targaHits(q):[];
     if(th.length)out.push(h("div",{class:"card"},[h("div",{class:"jd-lbl",style:"margin-bottom:6px"},["Monopattini trovati per targa"])].concat(th.map(function(x){return h("div",{class:"item",onclick:function(){openClient(x.c);S.tab=x.m.id;render()}},[h("div",{},[h("strong",{},[x.m.nome||"Monopattino"]),h("div",{class:"mu"},[lab(x.c)+(x.c.nome&&x.c.telefono?" · "+x.c.telefono:"")])]),h("span",{class:"targa"},[x.m.targa])])}))));
     if(list.length||!th.length)out.push(clientList(list));
   }else{
@@ -577,8 +587,8 @@ function home(){
 function renderNew(){
   nb.textContent="";var q=S.q.trim();if(!q||S.sel)return;
   var isP=/^[\d\s+\-().]+$/.test(q)&&digits(q).length>=3;
-  var exact=isP?S.clients.some(function(c){return phoneKey(c.telefono)&&phoneKey(c.telefono)==phoneKey(q)}):S.clients.some(function(c){return norm(c.nome)==norm(q)});
-  if(exact||targaHits(q).length)return;
+  var exact=isP&&S.clients.some(function(c){return phoneKey(c.telefono)&&phoneKey(c.telefono)==phoneKey(q)});
+  if(exact||(CERCA().targa&&targaHits(q).length))return;
   var nome=h("input",{placeholder:"Nome e cognome (facoltativo)",value:isP?"":q}),tel=h("input",{type:"tel",placeholder:"Telefono",value:isP?q:""});
   var msg=h("div");
   function note(text,c,canForce){msg.textContent="";msg.appendChild(h("p",{style:"margin:8px 0 6px;color:var(--dn)"},[text]));var row=[h("button",{onclick:function(){openClient(c)}},["Apri scheda esistente"])];if(canForce)row.push(h("button",{class:"p",onclick:function(){go(true)}},["Crea comunque"]));msg.appendChild(h("div",{class:"row"},row))}
@@ -622,7 +632,7 @@ function client(){
     var del=h("button",{class:"d",onclick:function(){if(confirm("Eliminare «"+m.nome+"»?")){c.monopattini=c.monopattini.filter(function(x){return x.id!=m.id});S.tab=null;persist();render()}}},["Elimina"]);
     var mcar=h("input",{type:"checkbox",onchange:function(e){m.caricatore=e.target.checked;persist()}});mcar.checked=!!m.caricatore;
     body.appendChild(h("div",{class:"row"},[mn,mtarga,mnote,h("label",{class:"chk",title:"Caricatore lasciato in officina"},[mcar,"Caricatore lasciato"]),del]));
-    var st=m.stato||0,lk=st==2;
+    var st=m.stato||0,lk=false;
     function setStato(i){jobStato(m,i)}
     function dt(lbl,k){var i=h("input",{type:"date",value:m[k]||"",onchange:function(e){m[k]=e.target.value;persist();render()}});i.disabled=lk;return h("label",{class:"dt mu"},[lbl,i])}
     body.appendChild(lk?h("div",{class:"jlock"},[ST[2].e+" Consegnato il "+itDate(m.dataConsegna)]):h("div",{class:"row",style:"margin-top:12px"},ST.map(function(x,i){var cb=h("input",{type:"checkbox",onchange:function(){setStato(i)}});cb.checked=(i==st);return h("label",{class:"chk"},[cb,x.e+" "+x.n])})));
@@ -644,7 +654,7 @@ function client(){
     var tot=m.lavorazioni.reduce(function(s,l){return s+(Number(l.costo)||0)},0);
     body.appendChild(h("div",{class:"wrap",style:"margin-top:12px"},[h("table",{class:"lt"},[h("thead",{},[h("tr",{},[h("th",{},["Data"]),h("th",{},["Lavorazione"]),h("th",{},["Costo €"]),h("th")])]),h("tbody",{},rows.length?rows:[h("tr",{},[h("td",{colspan:"4",class:"mu"},["Nessuna lavorazione registrata."])])])])]));
     body.appendChild(h("div",{class:"tot"},["Totale lavorazioni: "+eur(tot)]));
-    body.appendChild(h("div",{class:"row",style:"margin-top:12px"},[d,ds,co,h("button",{class:"p",onclick:add},[lk?"Nuovo lavoro":"Aggiungi"])]));
+    body.appendChild(h("div",{class:"row",style:"margin-top:12px"},[d,ds,co,h("button",{class:"p",onclick:add},[st==2?"Nuovo lavoro":"Aggiungi"])]));
     body.appendChild(ob.el);
     m.acconti=m.acconti||[];
     var ver=somma(m.acconti,"importo");
@@ -670,7 +680,8 @@ function client(){
         h("ul",{class:"jd-list"},(j.lavorazioni||[]).slice().sort(function(a,b){return (a.data||"")<(b.data||"")?1:-1}).map(function(l){return h("li",{},[h("span",{class:"jd-d"},[itDate(l.data).slice(0,5)]),h("span",{class:"jd-t"},[l.desc||"—"]),h("span",{class:"jd-c"},[eur(l.costo)])])}))]))});
     }
   }
-  return [h("div",{class:"row",style:"margin-bottom:12px"},[h("button",{onclick:function(){S.sel=null;S.adding=false;render()}},["← Clienti"])]),top,tabs,body,avClientCard(c),pvClientCard(c)];
+  var fr=S.fromRep&&S.fromRep==c.id;
+  return [h("div",{class:"row",style:"margin-bottom:12px"},[h("button",{onclick:function(){S.adding=false;if(fr&&NAV.stack.length>1&&/\|rep\|/.test(NAV.stack[NAV.stack.length-2]))history.back();else{S.sel=null;if(fr)S.view="rep";render()}}},[fr?"← Report":"← Clienti"])]),top,tabs,body,avClientCard(c),pvClientCard(c)];
 }
 
 
@@ -993,7 +1004,7 @@ function repPrev(R){var r=repRange(R),t=today();function back(s){var d=pd(s);d.s
 function repLabel(R){if(R.mode=="anno")return String(R.y);if(R.mode=="mese")return MESI[R.m]+" "+R.y;var d=pd(R.d);return GIORNI[d.getDay()]+" "+d.getDate()+" "+MESI[d.getMonth()].toLowerCase()+" "+d.getFullYear()}
 function repShift(R,k){if(R.mode=="anno")R.y+=k;else if(R.mode=="mese"){var d=new Date(R.y,R.m+k,1);R.y=d.getFullYear();R.m=d.getMonth()}else{var x=pd(R.d);x.setDate(x.getDate()+k);R.d=ymd(x);R.y=x.getFullYear();R.m=x.getMonth()}}
 function repInit(){if(!S.rp){var n=new Date();S.rp={mode:"mese",y:n.getFullYear(),m:n.getMonth(),d:today()}}return S.rp}
-function repOpenJob(x){S.view=null;S.sel=x.c.id;S.tab=x.m.id;S.adding=false;render();window.scrollTo(0,0)}
+function repOpenJob(x){S.fromRep=x.c.id;S.view=null;S.sel=x.c.id;S.tab=x.m.id;S.adding=false;render();window.scrollTo(0,0)}
 
 function repGroups(L,a,b,showEmpty){
   var G={};L.forEach(function(x){if(x.d>=a&&x.d<=b)(G[x.d]=G[x.d]||[]).push(x)});
@@ -1181,7 +1192,7 @@ function avForm(){
       R.slice(0,8).forEach(function(r){res.appendChild(h("div",{class:"item",onclick:function(){pick(r.c,r.m)}},[h("strong",{},[lab(r.c)]),T((r.c.nome&&r.c.telefono?r.c.telefono:"")+(r.m?" · "+(r.m.nome||"")+" "+(r.m.targa||""):""),"mu")]))});
       /* stesso iter della barra di ricerca: se non c'è un cliente identico propone l'inserimento */
       var isP=/^[\d\s+\-().]+$/.test(q)&&digits(q).length>=3;
-      var exact=isP?S.clients.some(function(x){return phoneKey(x.telefono)&&phoneKey(x.telefono)==phoneKey(q)}):S.clients.some(function(x){return norm(x.nome)==nq});
+      var exact=isP&&S.clients.some(function(x){return phoneKey(x.telefono)&&phoneKey(x.telefono)==phoneKey(q)});
       if(exact||targaHits(q).length)return;
       var nome=h("input",{placeholder:"Nome e cognome (facoltativo)",value:isP?"":q}),tel=h("input",{type:"tel",placeholder:"Telefono",value:isP?q:""}),msg=h("div");
       function note(text,x,canForce){msg.textContent="";msg.appendChild(h("p",{style:"margin:8px 0 6px;color:#c62828"},[text]));var row=[h("button",{onclick:function(){pick(x)}},["Usa questo cliente"])];if(canForce)row.push(h("button",{class:"p",onclick:function(){go(true)}},["Crea comunque"]));msg.appendChild(h("div",{class:"row"},row))}
@@ -1326,7 +1337,7 @@ function newJob(m){
 function jobView(m,j){var v=Object.create(m);Object.assign(v,j);v.id=m.id;v._m=m;v._old=true;return v}
 function closedJobs(m){var L=(m.storico||[]).map(function(j){return jobView(m,j)});if((m.stato||0)==2)L.push(m);return L}
 function jobStato(m,i){
-  var st=m.stato||0;if(i==st||st==2){render();return}
+  var st=m.stato||0;if(i==st){render();return}
   var t=today();
   if(st==2&&i<2)m.acconti=(m.acconti||[]).filter(function(x){return !x.auto});
   if(i==0){m.dataFine="";m.dataConsegna=""}
@@ -1364,7 +1375,7 @@ function jobHover(m,el){
   return el;
 }
 function homeWrap(){var o=home(),c=importCard();if(c)o.unshift(c);return o}
-function render(){if(!CL.booted)return;if(qi.value!==S.q)qi.value=S.q;app.textContent="";(S.sel?client():S.view=="rep"?report():S.view=="set"?settingsView():S.view=="pv"?(S.pv?(S.pvPrint?pvPrint():pvEditor()):pvList()):homeWrap()).forEach(function(n){app.appendChild(n)});renderNew();navAfterRender()}
+function render(){if(!CL.booted)return;qPh();if(!S.sel&&S.view!="rep")S.fromRep=null;if(qi.value!==S.q)qi.value=S.q;app.textContent="";(S.sel?client():S.view=="rep"?report():S.view=="set"?settingsView():S.view=="hist"?histView():S.view=="pv"?(S.pv?(S.pvPrint?pvPrint():pvEditor()):pvList()):homeWrap()).forEach(function(n){app.appendChild(n)});renderNew();navAfterRender()}
 qi.addEventListener("input",function(){S.q=qi.value;if(S.q.trim()){S.sel=null;S.adding=false;S.all=false;S.view=null;S.pv=null;S.pvPrint=false}render()});
 (function(){var b=document.getElementById("tema"),L={auto:"◐ Tema: automatico",light:"☀ Tema: chiaro",dark:"☾ Tema: scuro"};
   function cur(){var t=document.documentElement.getAttribute("data-theme");return t||"auto"}
@@ -1390,7 +1401,9 @@ function settingsView(){
   '<p class="mu" style="margin:8px 0 0"><code>{saldo}</code> diventa "Il saldo da pagare è di 30,00 €." e sparisce da solo se il cliente ha già pagato tutto.</p></div>'+
   '<div class="card"><h2 style="margin-top:0">Dati dell\'officina</h2><p class="mu" style="margin:0 0 10px">Compaiono sui preventivi stampati e nei messaggi.</p><div class="pv-row">'+
   F.map(function(f){return '<label class="pv-f'+(f[2]?" w2":"")+'">'+f[1]+'<input data-o="'+f[0]+'" value="'+pvEsc(O[f[0]]||"")+'"></label>'}).join("")+
-  '<div class="pv-f">Logo<div class="row"><label class="btnlike"><input type="file" accept="image/*" id="st-logo" hidden>'+(O.logo?"Cambia logo":"Carica logo")+'</label>'+(O.logo?'<button type="button" class="d" id="st-logo-rm">Togli</button>':'')+'</div></div></div></div>';
+  '<div class="pv-f">Logo<div class="row"><label class="btnlike"><input type="file" accept="image/*" id="st-logo" hidden>'+(O.logo?"Cambia logo":"Carica logo")+'</label>'+(O.logo?'<button type="button" class="d" id="st-logo-rm">Togli</button>':'')+'</div></div></div></div>'+
+  '<div class="card"><h2 style="margin-top:0">Ricerca</h2><p class="mu" style="margin:0 0 10px">Scegli in quali dati cerca la barra in alto.</p><div class="row">'+
+  [["nome","Nome"],["tel","Numero di telefono"],["targa","Targa"]].map(function(f){return '<label class="chk"><input type="checkbox" data-cerca="'+f[0]+'"'+(CERCA()[f[0]]?" checked":"")+'> '+f[1]+'</label>'}).join("")+'</div></div>';
   function $(id){return box.querySelector("#"+id)}
   var ta=$("st-msg");ta.value=O.msgPronto||MSG_DEF;
   function prev(){$("st-prev").textContent=msgFill(ta.value,{nome:"Mario",monopattino:"Ninebot G30",saldo:"Il saldo da pagare è di 30,00 €.",importo:"30,00 €",officina:O.nome||"E-Duck Garage"})}
@@ -1399,13 +1412,14 @@ function settingsView(){
   box.querySelectorAll("[data-ins]").forEach(function(b){b.addEventListener("click",function(){var a=ta.selectionStart,z=ta.selectionEnd,v=b.dataset.ins;ta.value=ta.value.slice(0,a)+v+ta.value.slice(z);ta.focus();ta.setSelectionRange(a+v.length,a+v.length);setMsg(ta.value)})});
   $("st-def").onclick=function(){ta.value=MSG_DEF;delete O.msgPronto;prev();persistOff();$("st-ok").textContent="Testo predefinito ripristinato"};
   box.querySelectorAll("[data-o]").forEach(function(i){i.addEventListener("input",function(){O[i.dataset.o]=i.value;save();prev()})});
+  box.querySelectorAll("[data-cerca]").forEach(function(i){i.addEventListener("change",function(){var c=CERCA();c[i.dataset.cerca]=i.checked;if(!c.nome&&!c.tel&&!c.targa){i.checked=true;alert("Lascia attivo almeno un campo di ricerca.");return}O.cerca=c;persistOff();qPh()})});
   $("st-logo").onchange=function(e){var f=e.target.files[0];if(!f)return;pvImg(f,function(d){if(d){O.logo=d;persistOff();render()}},500,"image/png")};
   var rm=$("st-logo-rm");if(rm)rm.onclick=function(){delete O.logo;persistOff();render()};
   $("st-back").onclick=function(){clearTimeout(t);persistOff();S.view=null;render();window.scrollTo(0,0)};
   prev();return [box];
 }
 /* ===================== VERSIONE ===================== */
-var APP_VERSION="23";
+var APP_VERSION="24";
 (function(){
   var b=document.getElementById("ver"),nuova=null;
   function show(){b.classList.toggle("new",!!nuova);b.innerHTML=nuova?'<span class="vd">v'+APP_VERSION+' → v'+nuova+' · Aggiorna</span><span class="vm">↻ v'+nuova+'</span>':"v"+APP_VERSION;b.title=nuova?"È disponibile la versione "+nuova+": tocca per aggiornare":"Versione "+APP_VERSION+" (la più recente)"}
@@ -1416,6 +1430,105 @@ var APP_VERSION="23";
   show();check();setInterval(check,30*60*1000);
   document.addEventListener("visibilitychange",function(){if(document.visibilityState=="visible")check()});
 })();
+/* ===================== ANNULLA E CRONOLOGIA ===================== */
+var HKEY="officina_cronologia",HIST={list:[],redo:[],mute:false,on:false,offK:null};
+try{var _h=JSON.parse(localStorage.getItem(HKEY)||"null");if(_h&&Array.isArray(_h.list)){HIST.list=_h.list;HIST.redo=_h.redo||[]}}catch(e){}
+function histSave(){var cut=Date.now()-30*864e5;HIST.list=HIST.list.filter(function(e){return e.t>cut}).slice(-150);HIST.redo=HIST.redo.slice(-30);
+  for(var k=0;k<40;k++){try{localStorage.setItem(HKEY,JSON.stringify({list:HIST.list,redo:HIST.redo}));break}catch(e){if(HIST.redo.length)HIST.redo.shift();else if(HIST.list.length>5)HIST.list.splice(0,Math.ceil(HIST.list.length/5));else break}}
+  undoBtn()}
+function histKeys(ch){return ch.map(function(c){return c.col+":"+c.id}).sort().join(",")}
+function histRec(ch){
+  if(HIST.mute||!HIST.on||!ch.length)return;
+  var now=Date.now(),L=HIST.list,last=L[L.length-1];
+  if(last&&(now-last.t<1500||(now-last.t<8000&&histKeys(last.ch)==histKeys(ch)))){
+    ch.forEach(function(c){var o=last.ch.find(function(x){return x.col==c.col&&x.id==c.id});if(o)o.a=c.a;else last.ch.push(c)});
+    last.ch=last.ch.filter(function(x){return x.a!==x.b});last.t=now;if(!last.ch.length)L.pop();
+  }else L.push({t:now,ch:ch});
+  HIST.redo=[];histSave();
+}
+function histOff(){var js=stable(S.off||{});if(HIST.offK!=null&&js!==HIST.offK)histRec([{col:"impostazioni",id:"officina",b:HIST.offK,a:js}]);HIST.offK=js}
+function histArr(col){return col=="clienti"?S.clients:col=="preventivi"?S.prev:S.ordini}
+function histCur(c){if(c.col=="impostazioni")return stable(S.off||{});var o=histArr(c.col).find(function(x){return x.id==c.id});return o?stable(o):null}
+function histStale(e){return e.ch.some(function(c){return histCur(c)!==c.a})}
+function histApply(e,k){
+  var cols={};
+  e.ch.slice().reverse().forEach(function(c){var v=c[k];cols[c.col]=1;
+    if(c.col=="impostazioni"){replaceIn(S.off,v?JSON.parse(v):{});return}
+    var arr=histArr(c.col),i=arr.findIndex(function(x){return x.id==c.id});
+    if(v==null){if(i>-1)arr.splice(i,1)}else{var o=JSON.parse(v);if(i>-1)replaceIn(arr[i],o);else arr.push(o)}});
+  HIST.mute=true;try{if(cols.clienti)persist();if(cols.preventivi)persistPv();if(cols.ordini)persistOr();if(cols.impostazioni)persistOff()}finally{HIST.mute=false}
+  if(cols.preventivi&&S.pv)S.pv=null;S.adding=false;
+}
+function hTxt(s,n){s=String(s||"").trim();return s.length>(n||40)?s.slice(0,(n||40)-1)+"…":s}
+function hById(a){var r={};(a||[]).forEach(function(x){if(x&&x.id)r[x.id]=x});return r}
+function hDiffList(B,A,nome,cosa,fmt,out){
+  var b=hById(B),a=hById(A);
+  Object.keys(a).forEach(function(id){if(!b[id])out.push("+ "+cosa+" "+fmt(a[id]))});
+  Object.keys(b).forEach(function(id){if(!a[id])out.push("tolto "+cosa+" "+fmt(b[id]))});
+  Object.keys(a).forEach(function(id){if(b[id]&&stable(b[id])!==stable(a[id]))out.push(cosa+" modificato: "+fmt(b[id])+" → "+fmt(a[id]))});
+}
+function hDesc(c){
+  var B=c.b?JSON.parse(c.b):null,A=c.a?JSON.parse(c.a):null,X=A||B||{},out=[];
+  if(c.col=="clienti"){
+    var who=lab(X);if(!B)return{who:who,cid:X.id,txt:"Nuovo cliente"};if(!A)return{who:who,cid:null,txt:"Cliente eliminato"};
+    if((B.nome||"")!=(A.nome||""))out.push("nome: "+(B.nome||"—")+" → "+(A.nome||"—"));
+    if((B.telefono||"")!=(A.telefono||""))out.push("telefono: "+(B.telefono||"—")+" → "+(A.telefono||"—"));
+    if((B.note||"")!=(A.note||""))out.push("note cliente modificate");
+    var bm=hById(B.monopattini),am=hById(A.monopattini);
+    Object.keys(am).forEach(function(id){if(!bm[id])out.push("aggiunto monopattino "+(am[id].nome||""))});
+    Object.keys(bm).forEach(function(id){if(!am[id])out.push("eliminato monopattino "+(bm[id].nome||""))});
+    Object.keys(am).forEach(function(id){var x=bm[id],y=am[id];if(!x||stable(x)===stable(y))return;var o=[];
+      if((y.storico||[]).length>(x.storico||[]).length)o.push("nuovo lavoro aperto (il precedente va nello storico)");
+      else if((y.storico||[]).length<(x.storico||[]).length)o.push("lavoro tolto dallo storico");
+      else{
+        if((x.stato||0)!=(y.stato||0))o.push(ST[x.stato||0].n+" → "+ST[y.stato||0].n);
+        else["dataApertura","dataFine","dataConsegna"].forEach(function(k){if((x[k]||"")!=(y[k]||""))o.push({dataApertura:"aperto il",dataFine:"finito il",dataConsegna:"consegnato il"}[k]+" "+(itDate(x[k])||"—")+" → "+(itDate(y[k])||"—"))});
+        hDiffList(x.lavorazioni,y.lavorazioni,"","lavorazione",function(l){return "«"+hTxt(l.desc,30)+"» "+eur(l.costo)},o);
+        hDiffList((x.acconti||[]).filter(function(q){return !q.auto}),(y.acconti||[]).filter(function(q){return !q.auto}),"","acconto",function(q){return eur(q.importo)+(q.nota?" ("+hTxt(q.nota,20)+")":"")},o);
+      }
+      if((x.nome||"")!=(y.nome||""))o.push("nome: "+(x.nome||"—")+" → "+(y.nome||"—"));
+      if((x.targa||"")!=(y.targa||""))o.push("targa: "+(x.targa||"—")+" → "+(y.targa||"—"));
+      if((x.note||"")!=(y.note||""))o.push("note modificate");
+      if(!!x.caricatore!=!!y.caricatore)o.push(y.caricatore?"caricatore lasciato":"caricatore ritirato");
+      out.push((y.nome||"Monopattino")+": "+(o.join(" · ")||"modificato"))});
+    return{who:who,cid:A.id,txt:out.join(" · ")||"Modifica"};
+  }
+  if(c.col=="preventivi"){var w="Preventivo "+(X.nome?"«"+hTxt(X.nome,30)+"»":"senza nome");return{who:w,txt:!B?"Creato":!A?"Eliminato":"Modificato"}}
+  if(c.col=="ordini"){var ar="«"+hTxt(X.art,40)+"»";return{who:"Ordini",txt:!B?"Aggiunto "+ar:!A?"Eliminato "+ar:(B.stato>0)!=(A.stato>0)?ar+(A.stato>0?" → ordinato":" → da ordinare"):"Modificato "+ar}}
+  var ba=(B&&B.avv)||[],aa=(A&&A.avv)||[];
+  if(stable(ba)!==stable(aa)){hDiffList(ba,aa,"","avviso",function(v){return "«"+hTxt(v.testo,30)+"»"},out);return{who:"Da avvisare",txt:out.join(" · ")||"Modificato"}}
+  return{who:"Impostazioni",txt:"Modificate"};
+}
+function hEntry(e){var D=e.ch.map(hDesc);return{who:D.map(function(d){return d.who}).filter(function(v,i,a){return a.indexOf(v)==i}).join(" + "),cid:(D.find(function(d){return d.cid})||{}).cid,txt:D.map(function(d){return d.txt}).join(" · ")}}
+function hWhen(t){var d=new Date(t),hm=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");return ymd(d)==today()?"oggi "+hm:itDate(ymd(d)).slice(0,5)+" "+hm}
+var TO=null;
+function toast(msg,btn,fn){var t=document.getElementById("toast");if(!t){t=h("div",{id:"toast",role:"status"});document.body.appendChild(t)}t.textContent="";t.appendChild(h("span",{},[msg]));if(btn)t.appendChild(h("button",{type:"button",onclick:function(){t.classList.remove("on");fn()}},[btn]));t.classList.add("on");clearTimeout(TO);TO=setTimeout(function(){t.classList.remove("on")},btn?7000:3000)}
+function undoOne(ask){
+  var e=HIST.list[HIST.list.length-1];if(!e){toast("Niente da annullare");return false}
+  if(ask!==false&&histStale(e)&&!confirm("Dopo questa azione i dati sono stati modificati (anche da un altro dispositivo). Annullare comunque?\n\n"+hEntry(e).who+": "+hEntry(e).txt))return false;
+  histApply(e,"b");HIST.list.pop();HIST.redo.push(e);histSave();return e;
+}
+function redoOne(){var e=HIST.redo.pop();if(!e)return;histApply(e,"a");HIST.list.push(e);histSave();render();toast("Ripristinato: "+hTxt(hEntry(e).who,40))}
+function undoTap(){var e=undoOne();if(!e)return;render();var d=hEntry(e);toast("Annullato: "+hTxt(d.who,30)+" · "+hTxt(d.txt,60),"Ripeti",redoOne)}
+function undoBtn(){var b=document.getElementById("undo");if(b)b.classList.toggle("off",!HIST.list.length)}
+function histView(){
+  var L=HIST.list.slice().reverse();
+  var box=h("div",{class:"card"},L.length?L.map(function(e,i){var d=hEntry(e);return h("div",{class:"hi"},[h("div",{class:"hi-t"},[hWhen(e.t)]),h("div",{class:"hi-b"},[h("strong",{onclick:function(){var c=d.cid&&S.clients.find(function(x){return x.id==d.cid});if(c)openClient(c)}},[d.who]),h("div",{class:"hi-d"},[d.txt])]),
+    h("button",{type:"button",class:"undo",onclick:function(){var n=i+1;if(!confirm(n==1?"Annullare questa azione?":"Annullare le ultime "+n+" azioni, fino a questa compresa?"))return;for(var k=0;k<n;k++){if(!undoOne(k==0?undefined:false))break}render();toast(n==1?"Azione annullata":n+" azioni annullate","Ripeti",function(){for(var k=0;k<n;k++)redoOne()})}},["Annulla"+(i?" fino a qui":"")])])}):[h("p",{class:"mu"},["Nessuna azione registrata su questo dispositivo."])]);
+  var R=HIST.redo.slice().reverse();
+  var out=[h("div",{class:"navrow"},[h("button",{onclick:function(){history.length>1&&NAV.stack.length>1?history.back():(S.view=null,render())}},["← Indietro"])]),h("h1",{},["Cronologia"]),h("p",{class:"mu"},["Le azioni fatte da questo dispositivo, dalla più recente. «Annulla fino a qui» riporta i dati a com'erano prima di quell'azione."]),box];
+  if(R.length)out.push(h("h2",{},["Annullate di recente"]),h("div",{class:"card"},R.map(function(e){var d=hEntry(e);return h("div",{class:"hi dn"},[h("div",{class:"hi-t"},[hWhen(e.t)]),h("div",{class:"hi-b"},[h("strong",{},[d.who]),h("div",{class:"hi-d"},[d.txt])])])}).concat([h("div",{class:"row",style:"margin-top:8px"},[h("button",{type:"button",onclick:redoOne},["Ripeti l'ultima annullata"])])])));
+  return out;
+}
+(function(){var b=document.getElementById("undo"),tm=null,lp=false;
+  function open(){lp=true;try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}S.view="hist";S.sel=null;S.pv=null;S.all=false;S.q="";render();window.scrollTo(0,0)}
+  b.addEventListener("pointerdown",function(){lp=false;clearTimeout(tm);tm=setTimeout(open,550)});
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){b.addEventListener(ev,function(){clearTimeout(tm)})});
+  b.addEventListener("contextmenu",function(e){e.preventDefault();if(!lp){clearTimeout(tm);open()}});
+  b.addEventListener("click",function(){if(lp){lp=false;return}undoTap()});
+  undoBtn();
+})();
+function qPh(){var c=CERCA(),a=[];if(c.nome)a.push("nome");if(c.tel)a.push("telefono");if(c.targa)a.push("targa");qi.placeholder="Cerca: "+(a.length>1?a.slice(0,-1).join(", ")+" o "+a[a.length-1]:a[0])+"…"}
 /* ===================== TASTO INDIETRO (cronologia) ===================== */
 var NAV={key:null,stack:[],skip:false,eat:false};
 /* finestre espanse (lavori, avvisi, blocco "Da avvisare" su telefono): il tasto indietro le richiude */
@@ -1461,16 +1574,17 @@ var CL={db:null,user:null,known:{clienti:{},preventivi:{}},ready:{},writes:0,off
 function stable(o){if(Array.isArray(o))return "["+o.map(stable).join(",")+"]";if(o&&typeof o=="object")return "{"+Object.keys(o).filter(function(k){return o[k]!==undefined}).sort().map(function(k){return JSON.stringify(k)+":"+stable(o[k])}).join(",")+"}";return JSON.stringify(o===undefined?null:o)}
 function cloudSync(col,arr){
   if(!CL.db||!CL.booted)return;
-  var K=CL.known[col],seen={},ops=[];
-  arr.forEach(function(o){if(!o.id)o.id=uid();seen[o.id]=1;var js=stable(o);if(K[o.id]!==js){K[o.id]=js;var d=JSON.parse(JSON.stringify(o));delete d.id;ops.push(["set",o.id,d])}});
-  Object.keys(K).forEach(function(id){if(!seen[id]){delete K[id];ops.push(["del",id])}});
+  var K=CL.known[col],seen={},ops=[],HC=[];
+  arr.forEach(function(o){if(!o.id)o.id=uid();seen[o.id]=1;var js=stable(o);if(K[o.id]!==js){HC.push({col:col,id:o.id,b:K[o.id]||null,a:js});K[o.id]=js;var d=JSON.parse(JSON.stringify(o));delete d.id;ops.push(["set",o.id,d])}});
+  Object.keys(K).forEach(function(id){if(!seen[id]){HC.push({col:col,id:id,b:K[id],a:null});delete K[id];ops.push(["del",id])}});
+  histRec(HC);
   for(var i=0;i<ops.length;i+=400){(function(chunk){var b=CL.db.batch();chunk.forEach(function(op){var r=CL.db.collection(col).doc(op[1]);if(op[0]=="set")b.set(r,op[2]);else b.delete(r)});
     CL.writes++;setSync();b.commit().then(function(){CL.writes--;setSync()},function(e){CL.writes--;setSync();cloudErr(e,true)})})(ops.slice(i,i+400))}
 }
 function persist(){cloudSync("clienti",S.clients)}
 function persistPv(){cloudSync("preventivi",S.prev)}
 function persistOr(){cloudSync("ordini",S.ordini)}
-function persistOff(){if(!CL.db||!CL.booted)return;CL.writes++;setSync();CL.db.collection("impostazioni").doc("officina").set(JSON.parse(JSON.stringify(S.off||{}))).then(function(){CL.writes--;setSync()},function(e){CL.writes--;setSync();cloudErr(e,true)})}
+function persistOff(){if(!CL.db||!CL.booted)return;histOff();CL.writes++;setSync();CL.db.collection("impostazioni").doc("officina").set(JSON.parse(JSON.stringify(S.off||{}))).then(function(){CL.writes--;setSync()},function(e){CL.writes--;setSync();cloudErr(e,true)})}
 function replaceIn(t,o){Object.keys(t).forEach(function(k){delete t[k]});Object.assign(t,o)}
 function setSync(){var el=document.getElementById("sync");if(!el)return;var st=CL.offline?["off","Offline · salvo sul dispositivo"]:CL.writes>0?["busy","Salvataggio…"]:["ok","Sincronizzato"];el.className="sync "+st[0];el.innerHTML='<span class="sl">'+st[1]+'</span>';el.title=st[1];el.hidden=!CL.user}
 window.addEventListener("online",function(){CL.offline=false;setSync()});
@@ -1504,6 +1618,7 @@ function refresh(){if(!CL.booted)return;if(document.body.classList.contains("dra
 document.addEventListener("focusout",function(){setTimeout(function(){if(CL.pending)refresh()},50)});
 function tryBoot(){
   if(CL.booted||!CL.ready.clienti||!CL.ready.preventivi||!CL.ready.ordini||!CL.ready.impostazioni)return;
+  HIST.on=false;setTimeout(function(){HIST.offK=stable(S.off);HIST.on=true},1500);
   CL.booted=true;S.ready=true;qi.disabled=false;
   var ch=false;S.clients.forEach(function(c){(c.monopattini||[]).forEach(function(m){if(m.stato==2&&!m.migrato){var rs=residuo(m);if(rs>0){m.acconti=m.acconti||[];m.acconti.push({id:uid(),data:m.dataConsegna||today(),nota:"Saldo alla consegna",importo:rs,auto:true})}m.migrato=true;ch=true}})});if(ch)persist();
   render();
@@ -1540,7 +1655,7 @@ function boot(){
     unsub.push(listen("clienti",function(s){applyCol("clienti",S.clients,s)}));
     unsub.push(listen("preventivi",function(s){applyCol("preventivi",S.prev,s)}));
     unsub.push(listen("ordini",function(s){applyCol("ordini",S.ordini,s)}));
-    unsub.push(CL.db.collection("impostazioni").doc("officina").onSnapshot(function(d){if(d.metadata.hasPendingWrites&&CL.ready.impostazioni)return;replaceIn(S.off,d.exists?d.data():{});if(!CL.ready.impostazioni){CL.ready.impostazioni=true;tryBoot()}else refresh()},function(e){cloudErr(e)}));
+    unsub.push(CL.db.collection("impostazioni").doc("officina").onSnapshot(function(d){if(d.metadata.hasPendingWrites&&CL.ready.impostazioni)return;replaceIn(S.off,d.exists?d.data():{});HIST.offK=stable(S.off);if(!CL.ready.impostazioni){CL.ready.impostazioni=true;tryBoot()}else refresh()},function(e){cloudErr(e)}));
   });
   document.getElementById("utente").onclick=function(){if(confirm("Uscire dall'account "+(CL.user&&CL.user.email)+"?"))firebase.auth().signOut()};
 }
