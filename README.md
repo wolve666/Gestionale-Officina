@@ -3,7 +3,7 @@
 Gestionale per l'officina di riparazione e modifica monopattini **E-Duck Garage**.
 È un'app web installabile (PWA) pubblicata su GitHub Pages. I dati sono salvati su Firebase (Firestore) e sincronizzati in tempo reale su PC e telefoni.
 
-Versione attuale: **v15**. Il numero di versione è visibile accanto al nome dell'app: toccandolo si verifica e si installa l'aggiornamento.
+Versione attuale: **v25**. Il numero di versione è visibile accanto al nome dell'app: toccandolo si verifica e si installa l'aggiornamento.
 
 ## Accesso
 - Accesso con account Google. Possono entrare solo gli account autorizzati nelle regole di Firestore.
@@ -47,6 +47,15 @@ Il ciclo di un avviso:
 - Clienti anche fuori anagrafica, da registrare in seguito.
 - Scheda stampabile per il cliente con prezzi e foto.
 
+### Fatture (blocco separato)
+Sezione indipendente dall'officina, con anagrafica fiscale propria. L'unico collegamento è il tasto **Fattura** sul lavoro consegnato (e sui lavori dello storico), che diventa «Fatturato n. X/AAAA».
+- **Documenti**: fatture e note di credito per anno, stati SdI (bozza, da inviare, inviata, consegnata, mancata consegna, scartata), filtro e totale **da incassare**, ricerca per cliente, numero, P.IVA o CF.
+- **Nuova fattura**: cliente cercato per nome, P.IVA, CF o telefono; righe dalle lavorazioni con IVA 22% scorporata (prezzi IVA inclusa, disattivabile); numerazione continua per anno (fatture dalla 13/2026, note di credito dalla 2/2026).
+- **Verifica anti-scarto**: P.IVA e CF con controllo del carattere, indirizzo, CAP, provincia, codice destinatario/PEC, numero libero e in sequenza, date coerenti, totali e IVA, natura per l'IVA 0%.
+- **XML FatturaPA** (FPR12) valido allo schema ufficiale, **copia di cortesia** stampabile o salvabile in PDF.
+- **Invia allo SdI**: per ora scarica l'XML e apre il portale Fatture e Corrispettivi; con il Raspberry Pi (fase 3) invierà via PEC e leggerà gli esiti. Link a VIES accanto alla P.IVA.
+- **Impostazioni**: dati dell'officina (cedente), IBAN, pagamento predefinito, import dell'archivio di Fatture in Cloud, backup delle fatture.
+
 ### Report consegne
 Calendario di giorni, mesi e anni con ricavi e confronto con l'anno precedente.
 
@@ -70,3 +79,5 @@ Calendario di giorni, mesi e anni con ricavi e confronto con l'anno precedente.
 - `clienti`: un documento per cliente, con monopattini, lavorazioni e acconti.
 - `preventivi`: un documento per preventivo.
 - `impostazioni/officina`: impostazioni dell'officina e avvisi della sezione "Da avvisare".
+- `fatture`: fatture e note di credito. `fclienti`: anagrafica fiscale. `impostazioni/fatture`: dati del cedente e numerazione.
+- Se le regole di Firestore elencano le raccolte una per una, vanno aggiunte `fatture` e `fclienti`.

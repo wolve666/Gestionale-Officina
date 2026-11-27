@@ -517,6 +517,71 @@ details>summary{cursor:pointer}
   .sheet-wrap{padding:0;overflow:visible}
   .sheet{box-shadow:none;margin:0;min-height:296mm}
 }
+/* ===== Fatture ===== */
+.fa-b{display:inline-block;font:700 .72rem/1.5 var(--fb);padding:1px 8px;border-radius:999px;white-space:nowrap;text-transform:uppercase;letter-spacing:.03em;vertical-align:middle}
+.fa-b.ok{background:var(--gb);color:var(--gl)}.fa-b.ko{background:var(--rb);color:var(--rl)}.fa-b.wa{background:var(--yb);color:var(--yl)}.fa-b.ne{background:var(--sunk);color:var(--mu);border:1px solid var(--bd)}
+.fa-sum{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.fa-sum select,.fa select{padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--sunk);color:var(--tx);font:inherit;width:auto;max-width:100%}
+.fa select{width:100%}
+.fa-di{background:var(--rb);border-color:var(--rl);color:var(--rl);font-weight:700}
+.fa-chips{margin-bottom:10px}.fa-chips .chip.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.fa-list{padding:4px 18px}
+.fa-row .fa-r{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.fa-amt{font:700 1rem var(--fm);white-space:nowrap}
+.fa-num{font-family:var(--fm);font-size:.8em}
+.fa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.fa-grid label,.fa-grid>div{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:600;color:var(--mu)}
+.fa-grid .w2{grid-column:span 2}.fa-grid .fa-wide{grid-column:1/-1;font-size:.95rem;font-weight:500}
+.fa-inc span{display:flex;align-items:center;gap:6px;min-height:22px}
+.fa-vies{font-weight:600;color:var(--tx);margin-left:6px}
+.fa-dd{border:1px solid var(--bd);border-radius:8px;margin-top:8px;overflow:hidden;background:var(--card)}
+.fa-dd .item{padding:10px 12px;align-items:center}
+.fa-lines{width:100%;border-collapse:collapse;min-width:0}
+.fa-lines th{font-size:.8rem;color:var(--mu);text-align:left;padding:4px}
+.fa-lines td{padding:4px;vertical-align:top}
+.fa-lines td:nth-child(2){width:80px}.fa-lines td:nth-child(3){width:130px}.fa-lines td:nth-child(4){width:150px}.fa-lines td:nth-child(5){width:50px}
+.fa-lines td select+select{margin-top:4px}
+.fa-tot{display:flex;justify-content:flex-end;gap:18px;flex-wrap:wrap;font-family:var(--fm);margin-top:12px;align-items:baseline}
+.fa-tot b{font-size:1.2rem}
+.fa-chk>div{padding:3px 0;font-weight:600}.fa-chk .e{color:var(--dn)}.fa-chk .w{color:var(--yl)}.fa-chk .o{color:var(--gl)}
+.fa-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.fa-act button:disabled{opacity:.4;cursor:not-allowed}
+.fa-note{font-size:.88rem;color:var(--mu);margin:8px 0 0}
+.fa-err{border-color:var(--rl);background:var(--rb)}
+.fa-imp{border-style:dashed}
+.fa-jb{margin-top:10px;font-weight:700}
+.fa-jb.on{background:var(--gb);border-color:var(--gl)}
+.jstor .fa-jb{margin-top:6px;padding:6px 12px;font-size:.9rem}
+@media(max-width:700px){
+  .fa-grid{grid-template-columns:1fr 1fr}.fa-grid .w2{grid-column:1/-1}
+  .fa-lines,.fa-lines tbody{display:block;min-width:0;width:100%}
+  .fa-lines thead{display:none}
+  .fa-lines tr{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr) 40px;gap:6px;padding:8px 0;border-bottom:1px solid var(--bd)}
+  .fa-lines td{width:auto!important;padding:0}
+  .fa-lines td:first-child{grid-column:1/-1}
+  .fa-list{padding:4px 12px}
+}
+/* copia di cortesia */
+.sheet .fa-sh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10mm}
+.fa-sh-logo{max-height:26mm;max-width:60mm;object-fit:contain}
+.fa-sh-ced{text-align:right;font-size:9.5pt;line-height:1.4}
+.fa-sh-tit h2{font:700 17pt/1.1 var(--fd);text-transform:uppercase;margin:0}
+.fa-sh-cli{border:.3mm solid #c9d0d7;border-radius:2mm;padding:4mm 5mm;font-size:10pt;align-self:flex-end;width:95mm}
+.fa-sh-l{font-size:7.5pt;text-transform:uppercase;letter-spacing:.12em;color:#5b6570;margin-bottom:1mm}
+.fa-sh-mu{font-size:8.5pt;color:#5b6570}
+.fa-sh-t{width:100%;border-collapse:collapse;font-size:9.5pt}
+.fa-sh-t th{text-align:left;border-bottom:.4mm solid #171c21;padding:1.5mm 1mm;font-size:8pt;text-transform:uppercase;letter-spacing:.06em}
+.fa-sh-t td{border-bottom:.2mm solid #d3d9df;padding:1.8mm 1mm;vertical-align:top}
+.fa-sh-t th:nth-child(n+2),.fa-sh-t td:nth-child(n+2){text-align:right;white-space:nowrap;font-family:var(--fm);font-size:9pt}
+.fa-sh-bot{display:flex;justify-content:space-between;gap:10mm;align-items:flex-start}
+.fa-sh-pag{font-size:9.5pt;flex:1}
+.fa-sh-r{border-collapse:collapse;font-size:8.5pt;margin-top:4mm}
+.fa-sh-r th,.fa-sh-r td{padding:1mm 2mm 1mm 0;text-align:left}
+.fa-sh-tot{min-width:70mm;font-size:10.5pt}
+.fa-sh-tot div{display:flex;justify-content:space-between;padding:1mm 0;border-bottom:.2mm solid #d3d9df}
+.fa-sh-tot span{font-family:var(--fm)}
+.fa-sh-tot .big{font:700 14pt var(--fd);text-transform:uppercase;border:0;background:#171c21;color:#fff;padding:2.5mm 3mm;margin-top:2mm;border-radius:1.5mm}
+.fa-sh-foot{margin-top:auto;font-size:8pt;color:#5b6570;border-top:.2mm solid #d3d9df;padding-top:3mm}
 </style>
 </head>
 <body>
@@ -569,7 +634,7 @@ function jobSection(i,titolo,vuoto){
 }
 function home(){
   var q=S.q,nq=norm(q),dq=digits(q),search=!!q.trim();
-  var out=[h("div",{class:"row",style:"margin-bottom:12px"},[h("button",{onclick:function(){S.all=!S.all;S.q="";render()}},[S.all?"← Lavori":"Clienti"]),h("button",{onclick:function(){S.view="pv";S.pv=null;S.all=false;render()}},["Preventivi ("+S.prev.length+")"]),h("button",{onclick:function(){S.view="rep";S.all=false;render();window.scrollTo(0,0)}},["Report consegne"])])];
+  var out=[h("div",{class:"row",style:"margin-bottom:12px"},[h("button",{onclick:function(){S.all=!S.all;S.q="";render()}},[S.all?"← Lavori":"Clienti"]),h("button",{onclick:function(){S.view="pv";S.pv=null;S.all=false;render()}},["Preventivi ("+S.prev.length+")"]),h("button",{onclick:function(){S.view="rep";S.all=false;render();window.scrollTo(0,0)}},["Report consegne"]),h("button",{onclick:function(){S.faDraft=null;faGo("")}},["Fatture"])])];
   if(search||S.all){
     var hasLet=/[a-z]/i.test(q),CF=CERCA();
     var list=S.clients.filter(function(c){if(!search)return true;return (CF.nome&&norm(c.nome).indexOf(nq)>-1)||(CF.tel&&!hasLet&&dq&&digits(c.telefono).indexOf(dq)>-1)}).sort(function(a,b){return norm(lab(a))<norm(lab(b))?-1:1});
@@ -671,13 +736,13 @@ function client(){
     if(!lk)body.appendChild(h("div",{class:"row",style:"margin-top:12px"},[ad,an,ai,h("button",{class:"p",onclick:addAcc},["Aggiungi acconto"])]));
     var res=Math.round((tot-ver)*100)/100;
     var fin=res>0?h("div",{style:"color:var(--dn);font-weight:700;font-size:1.1rem"},["Da saldare: "+eur(res)]):res==0?h("div",{style:"color:var(--gl);font-weight:700;font-size:1.1rem"},["Saldato ✓"]):h("div",{style:"font-weight:700;font-size:1.1rem"},["Acconti in eccesso: "+eur(-res)]);
-    body.appendChild(h("div",{class:"card",style:"margin:16px 0 0;text-align:right"},[h("div",{class:"mu"},["Totale lavorazioni: "+eur(tot)]),h("div",{class:"mu"},["Incassato: "+eur(ver)]),fin]));
+    body.appendChild(h("div",{class:"card",style:"margin:16px 0 0;text-align:right"},[h("div",{class:"mu"},["Totale lavorazioni: "+eur(tot)]),h("div",{class:"mu"},["Incassato: "+eur(ver)]),fin,faJobBtn(c,m,m)]));
     var SL=(m.storico||[]).slice().sort(function(a,b){return (a.dataConsegna||"")<(b.dataConsegna||"")?1:-1});
     if(SL.length){
       body.appendChild(h("h2",{},["Storico lavori ("+SL.length+")"]));
       SL.forEach(function(j){var t=somma(j.lavorazioni,"costo");body.appendChild(h("div",{class:"jstor"},[
         h("div",{class:"jstor-h"},[h("strong",{},["Consegnato il "+itDate(j.dataConsegna)]),T("aperto il "+itDate(j.dataApertura),"mu"),h("span",{class:"jd-c",style:"margin-left:auto"},[eur(t)])]),
-        h("ul",{class:"jd-list"},(j.lavorazioni||[]).slice().sort(function(a,b){return (a.data||"")<(b.data||"")?1:-1}).map(function(l){return h("li",{},[h("span",{class:"jd-d"},[itDate(l.data).slice(0,5)]),h("span",{class:"jd-t"},[l.desc||"—"]),h("span",{class:"jd-c"},[eur(l.costo)])])}))]))});
+        h("ul",{class:"jd-list"},(j.lavorazioni||[]).slice().sort(function(a,b){return (a.data||"")<(b.data||"")?1:-1}).map(function(l){return h("li",{},[h("span",{class:"jd-d"},[itDate(l.data).slice(0,5)]),h("span",{class:"jd-t"},[l.desc||"—"]),h("span",{class:"jd-c"},[eur(l.costo)])])})),faJobBtn(c,m,j)]))});
     }
   }
   var fr=S.fromRep&&S.fromRep==c.id;
@@ -1375,7 +1440,7 @@ function jobHover(m,el){
   return el;
 }
 function homeWrap(){var o=home(),c=importCard();if(c)o.unshift(c);return o}
-function render(){if(!CL.booted)return;qPh();if(!S.sel&&S.view!="rep")S.fromRep=null;if(qi.value!==S.q)qi.value=S.q;app.textContent="";(S.sel?client():S.view=="rep"?report():S.view=="set"?settingsView():S.view=="hist"?histView():S.view=="pv"?(S.pv?(S.pvPrint?pvPrint():pvEditor()):pvList()):homeWrap()).forEach(function(n){app.appendChild(n)});renderNew();navAfterRender()}
+function render(){if(!CL.booted)return;qPh();if(!S.sel&&S.view!="rep")S.fromRep=null;if(qi.value!==S.q)qi.value=S.q;app.textContent="";(S.sel?client():S.view=="rep"?report():S.view=="set"?settingsView():S.view=="hist"?histView():S.view=="fa"?faView():S.view=="pv"?(S.pv?(S.pvPrint?pvPrint():pvEditor()):pvList()):homeWrap()).forEach(function(n){app.appendChild(n)});renderNew();navAfterRender()}
 qi.addEventListener("input",function(){S.q=qi.value;if(S.q.trim()){S.sel=null;S.adding=false;S.all=false;S.view=null;S.pv=null;S.pvPrint=false}render()});
 (function(){var b=document.getElementById("tema"),L={auto:"◐ Tema: automatico",light:"☀ Tema: chiaro",dark:"☾ Tema: scuro"};
   function cur(){var t=document.documentElement.getAttribute("data-theme");return t||"auto"}
@@ -1419,7 +1484,7 @@ function settingsView(){
   prev();return [box];
 }
 /* ===================== VERSIONE ===================== */
-var APP_VERSION="24";
+var APP_VERSION="25";
 (function(){
   var b=document.getElementById("ver"),nuova=null;
   function show(){b.classList.toggle("new",!!nuova);b.innerHTML=nuova?'<span class="vd">v'+APP_VERSION+' → v'+nuova+' · Aggiorna</span><span class="vm">↻ v'+nuova+'</span>':"v"+APP_VERSION;b.title=nuova?"È disponibile la versione "+nuova+": tocca per aggiornare":"Versione "+APP_VERSION+" (la più recente)"}
@@ -1447,7 +1512,7 @@ function histRec(ch){
   HIST.redo=[];histSave();
 }
 function histOff(){var js=stable(S.off||{});if(HIST.offK!=null&&js!==HIST.offK)histRec([{col:"impostazioni",id:"officina",b:HIST.offK,a:js}]);HIST.offK=js}
-function histArr(col){return col=="clienti"?S.clients:col=="preventivi"?S.prev:S.ordini}
+function histArr(col){return col=="clienti"?S.clients:col=="preventivi"?S.prev:col=="fatture"?FA.list:col=="fclienti"?FA.cli:S.ordini}
 function histCur(c){if(c.col=="impostazioni")return stable(S.off||{});var o=histArr(c.col).find(function(x){return x.id==c.id});return o?stable(o):null}
 function histStale(e){return e.ch.some(function(c){return histCur(c)!==c.a})}
 function histApply(e,k){
@@ -1456,7 +1521,8 @@ function histApply(e,k){
     if(c.col=="impostazioni"){replaceIn(S.off,v?JSON.parse(v):{});return}
     var arr=histArr(c.col),i=arr.findIndex(function(x){return x.id==c.id});
     if(v==null){if(i>-1)arr.splice(i,1)}else{var o=JSON.parse(v);if(i>-1)replaceIn(arr[i],o);else arr.push(o)}});
-  HIST.mute=true;try{if(cols.clienti)persist();if(cols.preventivi)persistPv();if(cols.ordini)persistOr();if(cols.impostazioni)persistOff()}finally{HIST.mute=false}
+  HIST.mute=true;try{if(cols.clienti)persist();if(cols.preventivi)persistPv();if(cols.ordini)persistOr();if(cols.fatture)persistFa();if(cols.fclienti)persistFc();if(cols.impostazioni)persistOff()}finally{HIST.mute=false}
+  if(cols.fatture)S.faDraft=null;
   if(cols.preventivi&&S.pv)S.pv=null;S.adding=false;
 }
 function hTxt(s,n){s=String(s||"").trim();return s.length>(n||40)?s.slice(0,(n||40)-1)+"…":s}
@@ -1495,6 +1561,8 @@ function hDesc(c){
   }
   if(c.col=="preventivi"){var w="Preventivo "+(X.nome?"«"+hTxt(X.nome,30)+"»":"senza nome");return{who:w,txt:!B?"Creato":!A?"Eliminato":"Modificato"}}
   if(c.col=="ordini"){var ar="«"+hTxt(X.art,40)+"»";return{who:"Ordini",txt:!B?"Aggiunto "+ar:!A?"Eliminato "+ar:(B.stato>0)!=(A.stato>0)?ar+(A.stato>0?" → ordinato":" → da ordinare"):"Modificato "+ar}}
+  if(c.col=="fatture")return{who:(FA_TIPO[X.tipo]||"Fattura")+" n. "+X.numero+"/"+(X.anno||""),txt:!B?"Creata":!A?"Eliminata":(B.stato!=A.stato?"Stato: "+faStLab(B.stato)+" → "+faStLab(A.stato):!!(B.pag||{}).pagata!=!!(A.pag||{}).pagata?((A.pag||{}).pagata?"Incassata":"Da incassare"):"Modificata")};
+  if(c.col=="fclienti")return{who:"Anagrafica fatture: "+(X.den||"cliente"),txt:!B?"Nuovo cliente":!A?"Eliminato":"Modificato"};
   var ba=(B&&B.avv)||[],aa=(A&&A.avv)||[];
   if(stable(ba)!==stable(aa)){hDiffList(ba,aa,"","avviso",function(v){return "«"+hTxt(v.testo,30)+"»"},out);return{who:"Da avvisare",txt:out.join(" · ")||"Modificato"}}
   return{who:"Impostazioni",txt:"Modificate"};
@@ -1542,8 +1610,8 @@ function expBack(){
   else{var p=document.querySelector(".pad-sec.open");if(p){p.classList.remove("open");S.avOpen=false}}
   EXP.on=false;expSync();
 }
-function navState(){return{sel:S.sel||null,tab:S.tab||null,view:S.view||null,all:!!S.all,pvId:S.pv?(S.pv.id||"__new"):null,pvPrint:!!S.pvPrint,pvFrom:S.pvFrom||null,rp:S.rp?JSON.parse(JSON.stringify(S.rp)):null}}
-function navKey(st){return [st.sel,st.view,st.all,st.pvId,st.pvPrint,st.view=="rep"&&st.rp?st.rp.mode+(st.rp.mode=="giorno"?st.rp.d:""):""].join("|")}
+function navState(){return{sel:S.sel||null,tab:S.tab||null,view:S.view||null,all:!!S.all,pvId:S.pv?(S.pv.id||"__new"):null,pvPrint:!!S.pvPrint,pvFrom:S.pvFrom||null,fx:S.view=="fa"?(S.fx||""):null,rp:S.rp?JSON.parse(JSON.stringify(S.rp)):null}}
+function navKey(st){return [st.sel,st.view,st.all,st.pvId,st.pvPrint,st.view=="rep"&&st.rp?st.rp.mode+(st.rp.mode=="giorno"?st.rp.d:""):"",st.view=="fa"?st.fx||"":""].join("|")}
 function navAfterRender(){
   var st=navState(),k=navKey(st);
   try{
@@ -1562,15 +1630,427 @@ window.addEventListener("popstate",function(e){
   NAV.stack.pop();if(!NAV.stack.length)NAV.stack=[navKey(st)];
   if(NAV.eat){NAV.eat=false;return}
   if(S.pv&&S.pv.id)pvStore(false);
-  S.sel=st.sel;S.tab=st.tab;S.view=st.view;S.all=st.all;S.pvPrint=st.pvPrint;S.pvFrom=st.pvFrom;S.adding=false;S.q="";if(st.rp)S.rp=st.rp;
+  S.sel=st.sel;S.tab=st.tab;S.view=st.view;S.all=st.all;S.pvPrint=st.pvPrint;S.pvFrom=st.pvFrom;S.adding=false;S.q="";if(st.rp)S.rp=st.rp;S.fx=st.fx||"";
   if(st.pvId){if(!S.pv||(S.pv.id||"__new")!==st.pvId){var f=S.prev.find(function(x){return x.id==st.pvId});S.pv=f?pvClone(f):null}}else S.pv=null;
   NAV.skip=true;render();var y=st.y||0;setTimeout(function(){window.scrollTo(0,y)},0);
 });
+/* ===================== FATTURE (blocco separato dall'officina) =====================
+   Dati su Firestore: "fatture" (documenti), "fclienti" (anagrafica fiscale), "impostazioni/fatture".
+   L'unico ponte con l'officina è il tasto "Fattura" sul lavoro consegnato (campo lavoro della fattura). */
+var FA={list:[],cli:[],set:{},err:null};
+var FA_TIPO={TD01:"Fattura",TD04:"Nota di credito"};
+var FA_MP={MP01:"Contanti",MP02:"Assegno",MP05:"Bonifico",MP08:"Carta (POS / SumUp)",MP19:"Addebito SEPA"};
+var FA_ST={bozza:["Bozza","ne"],da_inviare:["Da inviare","wa"],inviata:["Inviata","ne"],consegnata:["Consegnata","ok"],mancata:["Mancata consegna","ok"],scartata:["Scartata","ko"],non_inviata:["Non inviata","ko"]};
+var FA_NAT={"N1":"N1 · escluse art. 15","N2.1":"N2.1 · non soggette art. 7","N2.2":"N2.2 · non soggette, altri casi","N3.1":"N3.1 · esportazioni","N3.3":"N3.3 · San Marino","N3.4":"N3.4 · assimilate all'export","N4":"N4 · esenti","N5":"N5 · regime del margine"};
+var FA_NATRIF={"N1":"Escluse ex art. 15 DPR 633/72","N2.1":"Non soggette ad IVA artt. 7-7septies DPR 633/72","N2.2":"Non soggette - altri casi","N3.1":"Non imponibili - esportazioni","N3.3":"Non imponibili - cessioni verso San Marino","N3.4":"Non imponibili - operazioni assimilate all'esportazione","N4":"Esenti art. 10 DPR 633/72","N5":"Regime del margine"};
+var FA_PORTALE="https://ivaservizi.agenziaentrate.gov.it/portale/";
+var FA_VIES="https://ec.europa.eu/taxation_customs/vies/#/vat-validation";
+var E=pvEsc;
+function faR2(n){n=Number(n)||0;return Math.round(n*100+(n<0?-1e-7:1e-7))/100}
+function faN2(n){return faR2(n).toFixed(2)}
+function faPU(n){return (Math.round((Number(n)||0)*1e8)/1e8).toFixed(8).replace(/0{1,6}$/,"")}
+function faNum(v){return parseFloat(String(v==null?"":v).replace(",","."))||0}
+function faClone(o){return JSON.parse(JSON.stringify(o))}
+function faSet(){var s=FA.set;s.ced=s.ced||{};s.base=s.base||{"TD01-2026":12,"TD04-2026":1};if(s.lordo==null)s.lordo=true;s.mp=s.mp||"MP01";return s}
+function faAnno(f){return f.data?+f.data.slice(0,4):+f.anno||new Date().getFullYear()}
+function faNumTxt(f){return (f.numTxt||f.numero)+"/"+faAnno(f)}
+function faTitle(f){return FA_TIPO[f.tipo]+" n. "+faNumTxt(f)}
+function faStLab(s){return (FA_ST[s]||[s||"—"])[0]}
+function faBadge(s){var x=FA_ST[s]||[s,"ne"];return '<span class="fa-b '+x[1]+'">'+E(x[0])+'</span>'}
+function faNext(tipo,anno,skip){var m=faSet().base[tipo+"-"+anno]||0;FA.list.forEach(function(x){if(x.id!=skip&&x.tipo==tipo&&faAnno(x)==anno&&+x.numero>m)m=+x.numero});return m+1}
+function faStornata(f){var t=FA.list.filter(function(x){return x.tipo=="TD04"&&x.rif&&x.rif.id==f.id&&x.stato!="bozza"}).reduce(function(s,x){return s+faTot(x)},0);return t>0&&t>=faTot(f)-0.005}
+function faDaIncassare(f){return f.tipo=="TD01"&&!(f.pag&&f.pag.pagata)&&["bozza","non_inviata","scartata"].indexOf(f.stato)<0&&!faStornata(f)}
+function faEditable(f){return !f.storico&&["bozza","da_inviare","scartata"].indexOf(f.stato)>-1}
+
+/* ---- persistenza ---- */
+function persistFa(){cloudSync("fatture",FA.list)}
+function persistFc(){cloudSync("fclienti",FA.cli)}
+function persistFs(){if(!CL.db||!CL.booted)return;CL.writes++;setSync();CL.db.collection("impostazioni").doc("fatture").set(JSON.parse(JSON.stringify(FA.set))).then(function(){CL.writes--;setSync()},function(e){CL.writes--;setSync();faErr(e)})}
+function faErr(e){FA.err=(e&&(e.code||e.message))||String(e);refresh()}
+function faListen(col){return CL.db.collection(col).onSnapshot(function(snap){if(FA.err)FA.err=null;applyCol(col,col=="fatture"?FA.list:FA.cli,snap)},faErr)}
+
+/* ---- controlli formali ---- */
+function faPIok(s){s=String(s||"");if(!/^\d{11}$/.test(s)||/^0{11}$/.test(s))return false;var x=0;for(var i=0;i<11;i++){var n=+s[i];if(i%2){n*=2;if(n>9)n-=9}x+=n}return x%10==0}
+function faCFok(s){s=String(s||"").toUpperCase();if(/^\d{11}$/.test(s))return faPIok(s);
+  if(!/^[A-Z]{6}[0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{3}[A-Z]$/.test(s))return false;
+  var od={0:1,1:0,2:5,3:7,4:9,5:13,6:15,7:17,8:19,9:21,A:1,B:0,C:5,D:7,E:9,F:13,G:15,H:17,I:19,J:21,K:2,L:4,M:18,N:20,O:11,P:3,Q:6,R:8,S:12,T:14,U:16,V:10,W:22,X:25,Y:24,Z:23},t=0;
+  for(var i=0;i<15;i++){var c=s[i];t+=i%2==0?od[c]:(/\d/.test(c)?+c:c.charCodeAt(0)-65)}return String.fromCharCode(65+t%26)==s[15]}
+function faSdi(c){var s=String(c.sdi||"").toUpperCase().trim(),n=(c.naz||"IT").toUpperCase();if(n=="SM")return s||"2R4GTO8";if(n!="IT")return "XXXXXXX";return s||"0000000"}
+function faCliIssues(c){var R=[],n=(c.naz||"IT").toUpperCase(),it=n=="IT",pi=(c.piva||"").replace(/\s/g,""),cf=(c.cf||"").replace(/\s/g,"");
+  if(!c.den)R.push("ragione sociale o nome");
+  if(it){if(pi&&!faPIok(pi))R.push("P.IVA non valida");if(cf&&!faCFok(cf))R.push("codice fiscale non valido");if(!pi&&!cf)R.push("P.IVA o codice fiscale")}else if(!pi)R.push("identificativo IVA estero");
+  if(!c.ind)R.push("indirizzo");if(it&&!/^\d{5}$/.test(c.cap||""))R.push("CAP");if(!c.com)R.push("comune");if(it&&!/^[A-Z]{2}$/i.test(c.prov||""))R.push("provincia");
+  var s=faSdi(c);if(!/^[A-Z0-9]{7}$/.test(s))R.push("codice destinatario");if(c.pec&&!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(c.pec))R.push("PEC");
+  return R}
+
+/* ---- calcoli: righe, riepilogo IVA, totale ---- */
+function faCalc(f){
+  if(f.storico&&f.riepilogo){var a=0,b=0;f.riepilogo.forEach(function(x){a+=x.imp;b+=x.imposta});
+    return{L:(f.righe||[]).map(function(r){return{r:r,q:r.qta,al:r.natura?0:r.iva,nat:r.natura||"",pu:r.prezzo,pt:faR2(r.prezzo*r.qta)}}),R:f.riepilogo.map(function(x){return{al:x.iva,nat:x.natura||"",imp:x.imp,iva:x.imposta,rif:x.rifNorm||""}}),imp:faR2(a),iva:faR2(b),tot:f.totale!=null?f.totale:faR2(a+b),bollo:false}}
+  var G={},L=[],K=[];
+  (f.righe||[]).forEach(function(r){var q=faNum(r.qta),nat=r.natura&&!faNum(r.iva)?r.natura:"",al=nat?0:faNum(r.iva),p=faNum(r.prezzo),pu=Math.round((f.lordo&&al?p/(1+al/100):p)*1e8)/1e8;
+    var l={r:r,q:q,al:al,nat:nat,pu:pu,pt:faR2(pu*q),lordo:faR2(p*q)};L.push(l);var k=al+"|"+nat;if(!G[k]){G[k]={al:al,nat:nat,L:[]};K.push(k)}G[k].L.push(l)});
+  var R=K.map(function(k){var g=G[k],imp=faR2(g.L.reduce(function(s,l){return s+l.pt},0));
+    if(f.lordo&&g.al){var tg=faR2(g.L.reduce(function(s,l){return s+l.lordo},0)),best=null;
+      for(var d=-5;d<=5;d++){var x=faR2(imp+d/100);if(faR2(x+faR2(x*g.al/100))==tg&&(best===null||Math.abs(d)<Math.abs(best)))best=d}
+      if(best){var l=g.L.filter(function(z){return z.q>0}).pop();if(l){l.pt=faR2(l.pt+best/100);l.pu=Math.round(l.pt/l.q*1e8)/1e8;imp=faR2(imp+best/100)}}}
+    return{al:g.al,nat:g.nat,imp:imp,iva:faR2(imp*g.al/100),rif:g.nat?(FA_NATRIF[g.nat]||""):""}});
+  var imp=faR2(R.reduce(function(s,x){return s+x.imp},0)),iv=faR2(R.reduce(function(s,x){return s+x.iva},0));
+  var es=R.reduce(function(s,x){return s+(x.nat&&!/^N3/.test(x.nat)?x.imp:0)},0);
+  return{L:L,R:R,imp:imp,iva:iv,tot:faR2(imp+iv),bollo:es>77.47,lordo:f.lordo?faR2(L.reduce(function(s,l){return s+(l.al?l.lordo:l.pt)},0)):null}}
+function faTot(f){return faCalc(f).tot}
+
+/* ---- verifica anti-scarto ---- */
+function faCheck(f){
+  var Er=[],W=[],O=[],c=f.cliente,ced=faSet().ced,n=parseInt(f.numero,10),anno=faAnno(f);
+  if(!faPIok(ced.piva)||!ced.den||!ced.ind||!/^\d{5}$/.test(ced.cap||"")||!ced.com||!/^[A-Z]{2}$/.test(ced.prov||"")||!ced.regime)Er.push("Dati dell'officina incompleti: completali in Fatture → Impostazioni");
+  if(!c)Er.push("Scegli il cliente");
+  else{var I=faCliIssues(c);if(I.length)Er.push("Cliente: manca o non è valido "+I.join(", "));else O.push("Dati fiscali del cliente completi e validi");
+    if((c.naz||"IT")=="IT"&&c.piva&&faSdi(c)=="0000000"&&!c.pec)W.push("Azienda senza codice SDI né PEC: la fattura arriverà nel suo cassetto fiscale. Va bene, ma chiedile il codice.")}
+  if(!(n>0))Er.push("Numero del documento mancante");
+  if(!f.data)Er.push("Data mancante");else if(f.data>today())Er.push("La data è nel futuro");
+  if(n>0&&f.data){
+    var serie=FA.list.filter(function(x){return x.id!=f.id&&x.tipo==f.tipo&&faAnno(x)==anno}),base=faSet().base[f.tipo+"-"+anno]||0,bad=false;
+    if(serie.some(function(x){return +x.numero==n})){Er.push("Il numero "+n+"/"+anno+" è già usato");bad=true}
+    if(n>1&&n-1>base&&!serie.some(function(x){return +x.numero==n-1})){Er.push("Manca il numero "+(n-1)+"/"+anno+": la numerazione deve essere continua");bad=true}
+    var pr=serie.filter(function(x){return +x.numero<n&&x.data>f.data}).sort(function(a,b){return b.numero-a.numero})[0];
+    var nx=serie.filter(function(x){return +x.numero>n&&x.data<f.data})[0];
+    if(pr){Er.push("La data è precedente a quella del n. "+pr.numero+" ("+itDate(pr.data)+")");bad=true}
+    if(nx){Er.push("La data è successiva a quella del n. "+nx.numero+" ("+itDate(nx.data)+")");bad=true}
+    if(!bad)O.push("Numero "+n+"/"+anno+" libero e in sequenza")}
+  var R=f.righe||[];if(!R.length)Er.push("Aggiungi almeno una riga");
+  R.forEach(function(r,i){var k="Riga "+(i+1)+": ";if(!String(r.desc||"").trim())Er.push(k+"manca la descrizione");if(!(faNum(r.qta)>0))Er.push(k+"quantità non valida");if(faNum(r.prezzo)<0)Er.push(k+"prezzo negativo (per stornare usa la nota di credito)");if(!faNum(r.iva)&&!r.natura)Er.push(k+"con IVA 0% serve la natura dell'esenzione");if(String(r.desc||"").length>1000)Er.push(k+"descrizione troppo lunga")});
+  var C=faCalc(f);if(R.length&&!(C.tot>0))Er.push("Il totale deve essere maggiore di zero");else if(R.length)O.push("Totali e IVA coerenti ("+eur(C.imp)+" + IVA "+eur(C.iva)+")");
+  if(f.tipo=="TD04"){if(!f.rif||!f.rif.numero||!f.rif.data)Er.push("Indica la fattura stornata dalla nota di credito");else{var o=FA.list.find(function(x){return x.id==f.rif.id});if(o&&C.tot>faTot(o)+0.005)W.push("La nota di credito supera il totale della fattura stornata")}}
+  if(/[^\x00-\xFF]/.test(JSON.stringify([c,R,f.causale||""]).replace(/\\u[0-9a-f]{4}/gi,"")))W.push("Alcuni caratteri speciali (emoji, virgolette curve, simbolo €) verranno sostituiti nell'XML");
+  if(C.lordo!=null&&R.length&&Math.abs(C.lordo-C.tot)>0.001)W.push("Con l'IVA al 22% il totale esatto di "+eur(C.lordo)+" non si può ottenere: il totale sarà "+eur(C.tot)+". Se vuoi la cifra tonda, ritocca un prezzo di un centesimo.");
+  if(C.bollo)W.push("Importi senza IVA oltre 77,47 €: nell'XML viene indicato il bollo virtuale da 2 €");
+  if(f.tipo=="TD01"&&f.pag&&f.pag.mp=="MP05"&&!ced.iban)W.push("Pagamento con bonifico senza IBAN dell'officina (Impostazioni)");
+  return{e:Er,w:W,ok:O}}
+
+/* ---- XML FatturaPA (FPR12, privati e aziende) ---- */
+function faTx(s,max){s=String(s==null?"":s).replace(/[‘’‚′]/g,"'").replace(/[“”„″]/g,'"').replace(/[–—−]/g,"-").replace(/…/g,"...").replace(/€/g,"EUR").replace(/[^\x20-\x7E\xA0-\xFF]/g," ").replace(/\s+/g," ").trim();if(max)s=s.slice(0,max).trim();
+  return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]})}
+function faTrasm(){var c=faSet().ced,cf=String(c.cf||"").toUpperCase();return /^[A-Z0-9]{11,16}$/.test(cf)?cf:String(c.piva||"")}
+function faProg(f){var n=("00"+(+f.numero).toString(36)).slice(-2);return (String(faAnno(f)).slice(-1)+(f.tipo=="TD04"?"N":"F")+n+((f.invii||0)%36).toString(36)).toUpperCase()}
+function faFile(f){return "IT"+faTrasm()+"_"+faProg(f)+".xml"}
+function faXML(f){
+  var c=f.cliente||{},ced=faSet().ced,C=faCalc(f),naz=(c.naz||"IT").toUpperCase(),it=naz=="IT",sdi=faSdi(c),pi=(c.piva||"").replace(/\s/g,""),cf=(c.cf||"").replace(/\s/g,"").toUpperCase();
+  function t(n,v){return "<"+n+">"+v+"</"+n+">"}
+  function o(n,v,m){v=faTx(v,m);return v?t(n,v):""}
+  var an=c.nome&&c.cognome?t("Nome",faTx(c.nome,60))+t("Cognome",faTx(c.cognome,60)):t("Denominazione",faTx(c.den,80));
+  var x='<?xml version="1.0" encoding="UTF-8"?>\n<p:FatturaElettronica versione="FPR12" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:p="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2 http://www.fatturapa.gov.it/export/fatturazione/sdi/fatturapa/v1.2/Schema_del_file_xml_FatturaPA_versione_1.2.xsd">';
+  x+="<FatturaElettronicaHeader>";
+  x+=t("DatiTrasmissione",t("IdTrasmittente",t("IdPaese","IT")+t("IdCodice",faTrasm()))+t("ProgressivoInvio",faProg(f))+t("FormatoTrasmissione","FPR12")+t("CodiceDestinatario",sdi)+(sdi=="0000000"&&c.pec?t("PECDestinatario",faTx(c.pec,256)):""));
+  x+=t("CedentePrestatore",t("DatiAnagrafici",t("IdFiscaleIVA",t("IdPaese","IT")+t("IdCodice",ced.piva))+o("CodiceFiscale",String(ced.cf||"").toUpperCase(),16)+t("Anagrafica",t("Denominazione",faTx(ced.den,80)))+t("RegimeFiscale",ced.regime))+
+    t("Sede",t("Indirizzo",faTx(ced.ind,60))+t("CAP",ced.cap)+t("Comune",faTx(ced.com,60))+t("Provincia",ced.prov.toUpperCase())+t("Nazione",(ced.naz||"IT").toUpperCase())));
+  x+=t("CessionarioCommittente",t("DatiAnagrafici",(pi?t("IdFiscaleIVA",t("IdPaese",naz)+t("IdCodice",faTx(pi,28))):"")+(it&&cf?t("CodiceFiscale",cf):"")+t("Anagrafica",an))+
+    t("Sede",t("Indirizzo",faTx(c.ind,60))+t("CAP",it?c.cap:/^\d{5}$/.test(c.cap||"")&&naz!="SM"?c.cap:"00000")+t("Comune",faTx(c.com,60))+(it?t("Provincia",String(c.prov).toUpperCase()):"")+t("Nazione",naz)));
+  x+="</FatturaElettronicaHeader><FatturaElettronicaBody>";
+  var caus=faTx(f.causale||""),cz="";while(caus){cz+=t("Causale",caus.slice(0,200));caus=caus.slice(200)}
+  x+=t("DatiGenerali",t("DatiGeneraliDocumento",t("TipoDocumento",f.tipo)+t("Divisa","EUR")+t("Data",f.data)+t("Numero",String(+f.numero))+(C.bollo?t("DatiBollo",t("BolloVirtuale","SI")+t("ImportoBollo","2.00")):"")+t("ImportoTotaleDocumento",faN2(C.tot))+cz)+
+    (f.tipo=="TD04"&&f.rif?t("DatiFattureCollegate",t("IdDocumento",faTx(f.rif.numero,20))+t("Data",f.rif.data)):""));
+  x+="<DatiBeniServizi>"+C.L.map(function(l,i){return t("DettaglioLinee",t("NumeroLinea",i+1)+t("Descrizione",faTx(l.r.desc,1000)||"-")+t("Quantita",faN2(l.q))+t("PrezzoUnitario",faPU(l.pu))+t("PrezzoTotale",faN2(l.pt))+t("AliquotaIVA",faN2(l.al))+(l.nat?t("Natura",l.nat):""))}).join("")+
+    C.R.map(function(r){return t("DatiRiepilogo",t("AliquotaIVA",faN2(r.al))+(r.nat?t("Natura",r.nat):"")+t("ImponibileImporto",faN2(r.imp))+t("Imposta",faN2(r.iva))+(r.nat?"":t("EsigibilitaIVA","I"))+(r.nat?t("RiferimentoNormativo",faTx(r.rif,100)):""))}).join("")+"</DatiBeniServizi>";
+  if(f.tipo=="TD01"){var p=f.pag||{},iban=String(ced.iban||"").replace(/\s/g,"").toUpperCase();
+    x+=t("DatiPagamento",t("CondizioniPagamento","TP02")+t("DettaglioPagamento",t("ModalitaPagamento",p.mp||"MP01")+t("DataScadenzaPagamento",p.scad||f.data)+t("ImportoPagamento",faN2(C.tot))+(p.mp=="MP05"&&/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(iban)?t("IBAN",iban):"")))}
+  return x+"</FatturaElettronicaBody></p:FatturaElettronica>"}
+function faDownload(name,text,type){var b=new Blob([text],{type:type||"application/xml"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+
+/* ---- anagrafica: ricerca per nome, P.IVA, CF, telefono ---- */
+function faCliSearch(q,max){var nq=norm(q),dq=digits(q),uq=String(q||"").toUpperCase().replace(/\s/g,"");if(!nq)return[];
+  return FA.cli.map(function(c){var s=0,den=norm(c.den);if(den==nq)s=100;else if(den.indexOf(nq)==0)s=60;else if(den.indexOf(nq)>-1)s=40;
+    if(dq.length>=3){if(c.piva&&c.piva.indexOf(dq)>-1)s=Math.max(s,c.piva==dq?100:50);if(c.tel&&digits(c.tel).indexOf(dq)>-1)s=Math.max(s,30)}
+    if(uq.length>=3&&c.cf&&c.cf.toUpperCase().indexOf(uq)>-1)s=Math.max(s,c.cf.toUpperCase()==uq?100:50);return{c:c,s:s}})
+   .filter(function(x){return x.s>0}).sort(function(a,b){return b.s-a.s||(norm(a.c.den)<norm(b.c.den)?-1:1)}).slice(0,max||8).map(function(x){return x.c})}
+function faSnap(c){var o={};["den","nome","cognome","piva","cf","ind","cap","com","prov","naz","sdi","pec","email","tel"].forEach(function(k){if(c[k])o[k]=c[k]});return o}
+function faCliRow(c){var id=[c.piva?"P.IVA "+c.piva:"",c.cf&&c.cf!=c.piva?"CF "+c.cf:"",c.com||""].filter(Boolean).join(" · "),I=faCliIssues(c);
+  return '<div><strong>'+E(c.den||"(senza nome)")+'</strong><div class="mu">'+E(id||c.tel||"nessun dato fiscale")+'</div></div><span class="fa-b '+(I.length?"wa":"ok")+'">'+(I.length?"Incompleto":"Pronto")+'</span>'}
+
+/* ---- navigazione interna ---- */
+function faGo(r){S.view="fa";S.sel=null;S.fx=r||"";render();window.scrollTo(0,0)}
+function faOpen(f){if(faEditable(f)){S.faDraft=faClone(f);faGo("ed:"+f.id)}else faGo("doc:"+f.id)}
+function faNewDoc(tipo,cli){var y=new Date().getFullYear(),s=faSet();
+  var f={id:"f"+uid()+uid(),tipo:tipo,anno:y,numero:faNext(tipo,y),data:today(),cliente:cli?faSnap(cli):null,clienteId:cli?cli.id:null,righe:[{desc:"",qta:1,prezzo:"",iva:22}],lordo:s.lordo,pag:{mp:s.mp,scad:today(),pagata:false},stato:"bozza",nuova:true};
+  S.faDraft=f;S.faCq="";faGo("ed:"+f.id);return f}
+function faNC(o){var f=faNewDoc("TD04",o.clienteId&&FA.cli.find(function(c){return c.id==o.clienteId})||null);
+  if(!f.cliente&&o.cliente)f.cliente=faClone(o.cliente);f.rif={id:o.id,numero:String(o.numTxt||o.numero),data:o.data};
+  f.lordo=!o.storico&&o.lordo;f.righe=faClone(o.righe||[]).map(function(r){return{desc:r.desc,qta:r.qta,prezzo:r.prezzo,iva:r.iva,natura:r.natura}});
+  f.causale="Storno della fattura n. "+faNumTxt(o)+" del "+itDate(o.data);render()}
+function faSave(f,quiet){
+  f.anno=faAnno(f);delete f.nuova;f.mod=new Date().toISOString();
+  if(f.clienteId&&f.cliente){var c=FA.cli.find(function(x){return x.id==f.clienteId});if(c){var ch=false;["den","piva","cf","ind","cap","com","prov","naz","sdi","pec"].forEach(function(k){var v=f.cliente[k]||"";if((c[k]||"")!=v){if(v)c[k]=v;else delete c[k];ch=true}});if(ch)persistFc()}}
+  var i=FA.list.findIndex(function(x){return x.id==f.id}),o=faClone(f);if(i>-1)replaceIn(FA.list[i],o);else FA.list.push(o);persistFa();
+  if(!quiet)render()}
+function faDel(f){if(!confirm("Eliminare la bozza "+faTitle(f)+"?"))return;FA.list=FA.list.filter(function(x){return x.id!=f.id});persistFa();S.faDraft=null;faGo("")}
+function faSetStato(f,st){if(st==f.stato)return;if(st=="scartata")f.invii=(f.invii||0)+1;if(st=="inviata"&&!f.dataInvio)f.dataInvio=today();f.stato=st;faSave(f,true)}
+function faSend(f){
+  var K=faCheck(f);if(K.e.length){alert("Prima di inviare correggi:\n- "+K.e.join("\n- "));return}
+  if(f.stato=="bozza"||f.stato=="scartata")f.stato="da_inviare";var name=faFile(f);f.fileSdi=name;faSave(f,true);
+  if(faSet().pi&&faSet().pi.url){alert("Il postino (Pi) sarà collegato nella fase 3: per ora l'invio resta dal portale.")}
+  faDownload(name,faXML(f));window.open(FA_PORTALE,"_blank","noopener");
+  setTimeout(function(){if(confirm("Ho scaricato "+name+" e aperto il portale Fatture e Corrispettivi.\n\nCarica il file in «Trasmissione». Quando l'hai inviato premi OK per segnare la fattura come inviata.")){f.stato="inviata";f.dataInvio=today();faSave(f,true);S.faDraft=null;faGo("doc:"+f.id)}else render()},400)}
+function faFromJob(c,m,j){
+  var f=faNewDoc("TD01",null),res=residuo(j),acc=(j.acconti||[]).slice().sort(function(a,b){return (a.data||"")<(b.data||"")?-1:1});
+  f.lavoro={cid:c.id,mid:m.id,ap:j.dataApertura||"",cons:j.dataConsegna||"",desc:m.nome||"Monopattino",cli:lab(c),tel:c.telefono||""};
+  f.righe=(j.lavorazioni||[]).slice().sort(function(a,b){return (a.data||"")<(b.data||"")?-1:1}).map(function(l){return{desc:l.desc||"Lavorazione",qta:1,prezzo:faR2(l.costo),iva:22}});
+  if(!f.righe.length)f.righe=[{desc:"",qta:1,prezzo:"",iva:22}];f.lordo=true;
+  if(res<=0&&acc.length){f.pag.pagata=true;f.pag.dataPag=acc[acc.length-1].data||today();var nt=norm(acc.map(function(a){return a.nota}).join(" "));if(/carta|pos|sumup|bancomat/.test(nt))f.pag.mp="MP08";else if(/bonific/.test(nt))f.pag.mp="MP05"}
+  var k=phoneKey(c.telefono),M=FA.cli.filter(function(x){return (k&&phoneKey(x.tel)==k)||(c.nome&&norm(x.den)==norm(c.nome))});
+  if(M.length==1){f.cliente=faSnap(M[0]);f.clienteId=M[0].id}else S.faCq=c.nome||c.telefono||"";
+  render()}
+function faJobOf(m,j){var ap=j.dataApertura||"";return FA.list.filter(function(f){return f.lavoro&&f.lavoro.mid==m.id&&(f.lavoro.ap||"")==ap&&f.tipo=="TD01"})[0]}
+function faJobBtn(c,m,j){var f=faJobOf(m,j);
+  if(f)return h("button",{class:"fa-jb on",title:"Apri la fattura",onclick:function(e){e.stopPropagation();faOpen(f)}},["Fatturato n. "+faNumTxt(f)+" →"]);
+  if((j.stato||0)!=2&&!j.dataConsegna)return null;
+  return h("button",{class:"fa-jb",title:"Crea la fattura di questo lavoro",onclick:function(e){e.stopPropagation();faFromJob(c,m,j)}},["Fattura"])}
+
+/* ---- import archivio da Fatture in Cloud (file preparato da Claude) ---- */
+function faImport(file){var r=new FileReader();r.onload=function(){var d=null;try{d=JSON.parse(r.result)}catch(e){}
+  if(!d||d.tipo!="import-fatture"||!Array.isArray(d.fatture)){alert("File non valido: serve il file «import-fatture» preparato per il gestionale.");return}
+  var nc=d.clienti.filter(function(c){return !FA.cli.some(function(x){return x.id==c.id})}),nf=d.fatture.filter(function(f){return !FA.list.some(function(x){return x.id==f.id})});
+  if(!nc.length&&!nf.length){alert("Archivio già importato: niente di nuovo da aggiungere.");return}
+  if(!confirm("Importare "+nc.length+" clienti e "+nf.length+" documenti dell'archivio?\nQuelli già presenti non vengono toccati."))return;
+  nc.forEach(function(c){FA.cli.push(c)});nf.forEach(function(f){FA.list.push(f)});
+  var s=faSet();if(d.cedente&&!s.ced.piva){s.ced=d.cedente;persistFs()}
+  HIST.mute=true;try{persistFc();persistFa()}finally{HIST.mute=false}
+  alert("Importati "+nc.length+" clienti e "+nf.length+" documenti.");render()};r.readAsText(file)}
+function faBackup(){faDownload("backup-fatture-"+today()+".json",JSON.stringify({tipo:"backup-fatture",versione:1,fatture:FA.list,clienti:FA.cli,impostazioni:FA.set},null,1),"application/json")}
+
+/* ---- viste ---- */
+function faView(){faSet();var r=S.fx||"";
+  if(r.indexOf("ed:")==0)return faEditor();if(r.indexOf("doc:")==0)return faDocView();if(r.indexOf("pdf:")==0)return faPdf();if(r.indexOf("cli:")==0)return faCliEdit();
+  return faHome()}
+function faHead(tab){var b=h("div");
+  b.innerHTML='<div class="navrow"><button type="button" data-a="home">← Lavori</button></div><h1>Fatture</h1>'+
+    '<div class="tabs">'+[["","Documenti"],["anag","Anagrafica ("+FA.cli.length+")"],["set","Impostazioni"]].map(function(t){return '<button type="button" class="tab'+(tab==t[0]?" on":"")+'" data-t="'+t[0]+'">'+t[1]+'</button>'}).join("")+'</div>'+
+    (FA.err?'<div class="card fa-err"><strong>Il cloud non permette di leggere le fatture</strong><p class="mu" style="margin:6px 0 0">Errore: '+E(FA.err)+'. Se le regole di Firestore elencano le raccolte una per una, aggiungi anche <b>fatture</b> e <b>fclienti</b> (oppure usa <code>match /{doc=**}</code> con le vostre email).</p></div>':'');
+  b.querySelector('[data-a="home"]').onclick=function(){S.view=null;S.fx="";render();window.scrollTo(0,0)};
+  b.querySelectorAll("[data-t]").forEach(function(x){x.onclick=function(){faGo(x.dataset.t)}});return b}
+function faHome(){var r=S.fx||"";if(r=="anag")return [faHead("anag"),faAnag()];if(r=="set")return [faHead("set"),faSetView()];return [faHead(""),faDocs()]}
+function faImportCard(){var b=h("div",{class:"card fa-imp"});
+  b.innerHTML='<strong>Importa l\'archivio da Fatture in Cloud</strong><p class="mu" style="margin:6px 0 10px">Scegli il file <b>import-fatture-edg.json</b>: carica l\'anagrafica clienti, lo storico delle fatture e delle note di credito con lo stato degli incassi, e i dati dell\'officina. Si può ripetere senza creare doppioni.</p><label class="btnlike"><input type="file" accept=".json,application/json" hidden>Scegli il file…</label>';
+  b.querySelector("input").onchange=function(e){if(e.target.files[0])faImport(e.target.files[0])};return b}
+function faDocs(){
+  var F=S.faF=S.faF||{anno:new Date().getFullYear(),k:"tutte",q:""},box=h("div");
+  var anni={};anni[new Date().getFullYear()]=1;FA.list.forEach(function(f){anni[faAnno(f)]=1});var AN=Object.keys(anni).map(Number).sort(function(a,b){return b-a});
+  var Y=FA.list.filter(function(f){return faAnno(f)==F.anno}),fat=Y.filter(function(f){return f.tipo=="TD01"&&f.stato!="bozza"}),nc=Y.filter(function(f){return f.tipo=="TD04"&&f.stato!="bozza"});
+  var tf=fat.reduce(function(s,f){return s+faTot(f)},0),tn=nc.reduce(function(s,f){return s+faTot(f)},0);
+  var DI=FA.list.filter(faDaIncassare),di=DI.reduce(function(s,f){return s+faTot(f)},0);
+  box.innerHTML=(!FA.list.length?'<div id="fa-ic"></div>':'')+
+    '<div class="fa-sum"><select id="fa-y">'+AN.map(function(y){return '<option'+(y==F.anno?" selected":"")+'>'+y+'</option>'}).join("")+'</select>'+
+    '<span><b>'+fat.length+'</b> fatture · <b>'+eur(tf)+'</b>'+(nc.length?' · note di credito '+eur(tn):'')+'</span>'+
+    (di>0?'<button type="button" class="fa-di" data-k="incassare">Da incassare '+eur(di)+' ('+DI.length+')</button>':'')+'</div>'+
+    '<div class="row" style="margin-bottom:10px"><input id="fa-q" type="search" placeholder="Cerca: cliente, numero, P.IVA, codice fiscale" value="'+E(F.q)+'"><button type="button" class="p" id="fa-new">+ Nuova fattura</button><button type="button" id="fa-nc">+ Nota di credito</button></div>'+
+    '<div class="row fa-chips">'+[["tutte","Tutte"],["incassare","Da incassare"],["bozze","Bozze e da inviare"],["nc","Note di credito"]].map(function(k){return '<button type="button" class="chip'+(F.k==k[0]?" on":"")+'" data-k="'+k[0]+'">'+k[1]+'</button>'}).join("")+'</div>'+
+    '<div class="card fa-list" id="fa-l"></div><p class="fa-note">Stati: '+["da_inviare","inviata","consegnata","mancata","scartata"].map(faBadge).join(" ")+'. «Mancata consegna» è normale per i privati: la fattura è valida e sta nel loro cassetto fiscale.</p>';
+  var ic=box.querySelector("#fa-ic");if(ic)ic.appendChild(faImportCard());
+  function list(){var q=norm(F.q),uq=F.q.toUpperCase().replace(/\s/g,""),L=(F.k=="incassare"?DI:Y).filter(function(f){
+      if(F.k=="bozze"&&["bozza","da_inviare","scartata"].indexOf(f.stato)<0)return false;if(F.k=="nc"&&f.tipo!="TD04")return false;if(!q)return true;var c=f.cliente||{};
+      return norm(c.den).indexOf(q)>-1||String(f.numero)==q||faNumTxt(f)==q||(c.piva||"").indexOf(uq)>-1||(c.cf||"").toUpperCase().indexOf(uq)>-1||(f.lavoro&&norm(f.lavoro.desc).indexOf(q)>-1)})
+     .sort(function(a,b){return a.data!=b.data?(a.data<b.data?1:-1):(a.tipo!=b.tipo?(a.tipo<b.tipo?1:-1):b.numero-a.numero)});
+    var el=box.querySelector("#fa-l");el.innerHTML=L.length?"":'<p class="mu" style="margin:0">Nessun documento'+(q?" trovato":"")+'.</p>';
+    L.forEach(function(f){var c=f.cliente||{},d=h("div",{class:"item fa-row",onclick:function(){faOpen(f)}});
+      d.innerHTML='<div><strong>'+(f.tipo=="TD04"?'<span class="fa-b ne">NC</span> ':'')+'n. '+E(faNumTxt(f))+'</strong> · '+itDate(f.data)+'<div class="mu">'+E(c.den||"Cliente da scegliere")+(f.lavoro?' · '+E(f.lavoro.desc):'')+'</div></div>'+
+        '<div class="fa-r"><span class="fa-amt">'+eur(faTot(f))+'</span><span>'+faBadge(f.stato)+(faDaIncassare(f)?' <span class="fa-b ko">da incassare</span>':'')+'</span></div>';
+      el.appendChild(d)})}
+  list();
+  box.querySelector("#fa-y").onchange=function(e){F.anno=+e.target.value;render()};
+  box.querySelector("#fa-q").oninput=function(e){F.q=e.target.value;list()};
+  box.querySelector("#fa-new").onclick=function(){faNewDoc("TD01",null)};
+  box.querySelector("#fa-nc").onclick=function(){faNewDoc("TD04",null)};
+  box.querySelectorAll("[data-k]").forEach(function(b){b.onclick=function(){F.k=F.k==b.dataset.k&&b.dataset.k!="tutte"?"tutte":b.dataset.k;render()}});
+  return box}
+
+function faCliFields(c,pre){var it=(c.naz||"IT").toUpperCase()=="IT";
+  var F=[["den","Ragione sociale o nome e cognome","w2"],["piva","Partita IVA"],["cf","Codice fiscale"],["ind","Indirizzo e civico","w2"],["cap","CAP"],["com","Comune"],["prov","Provincia"],["naz","Nazione (IT, SM…)"],["sdi","Codice destinatario"],["pec","PEC"]];
+  if(pre=="cli")F=F.concat([["email","Email"],["tel","Telefono"],["note","Note","w2"]]);
+  return '<div class="fa-grid">'+F.map(function(x){var ph=x[0]=="sdi"?(it?"0000000 se non lo ha":"automatico"):x[0]=="prov"?"RM":"";return '<label class="'+(x[2]||"")+'">'+x[1]+(x[0]=="piva"&&c.piva?' <a href="'+FA_VIES+'" target="_blank" rel="noopener" class="fa-vies">VIES ↗</a>':'')+'<input data-c="'+x[0]+'" value="'+E(c[x[0]]||"")+'" placeholder="'+ph+'"></label>'}).join("")+'</div>'}
+function faCliBind(box,c,onch){box.querySelectorAll("[data-c]").forEach(function(i){i.addEventListener("change",function(){var k=i.dataset.c,v=i.value.trim();if(/^(piva|cf|sdi|prov|naz|cap)$/.test(k)){v=v.toUpperCase().replace(/\s/g,"");if(k=="piva")v=v.replace(/^IT(?=\d{11}$)/,"")}i.value=v;if(v)c[k]=v;else delete c[k];onch(k)})})}
+
+function faEditor(){
+  var id=S.fx.slice(3),f=S.faDraft;
+  if(!f||f.id!=id){var o=FA.list.find(function(x){return x.id==id});if(!o){S.fx="";return faHome()}f=S.faDraft=faClone(o)}
+  if(!faEditable(f)){S.fx="doc:"+f.id;return faDocView()}
+  var box=h("div",{class:"fa"}),t=null,c=f.cliente,nc=f.tipo=="TD04";
+  function auto(){clearTimeout(t);t=setTimeout(function(){if(S.faDraft===f&&(f.cliente||(f.righe||[]).some(function(r){return r.desc||faNum(r.prezzo)})))faSave(f,true)},700)}
+  var cliH;
+  if(c){cliH='<div class="row" style="justify-content:space-between"><strong>'+E(c.den||"Cliente")+'</strong><button type="button" id="fa-cc">Cambia cliente</button></div>'+faCliFields(c,"fa")+'<p class="fa-note">Le correzioni fatte qui aggiornano anche l\'anagrafica.</p>'}
+  else cliH='<div class="row"><input id="fa-cq" type="search" placeholder="Cerca cliente: nome, P.IVA, codice fiscale o telefono" value="'+E(S.faCq||"")+'" autocomplete="off"><button type="button" id="fa-cn">+ Nuovo cliente</button></div>'+
+    (f.lavoro?'<p class="fa-note">Dal lavoro: '+E(f.lavoro.cli)+(f.lavoro.tel?" · "+E(f.lavoro.tel):"")+'. Scegli il cliente fiscale oppure crealo: resta solo nell\'anagrafica fatture.</p>':'')+'<div id="fa-cr"></div>';
+  var ser=nc?FA.list.filter(function(x){return x.tipo=="TD01"&&x.stato!="bozza"&&(!f.clienteId||x.clienteId==f.clienteId)}).sort(function(a,b){return a.data<b.data?1:-1}).slice(0,60):[];
+  box.innerHTML='<div class="navrow"><button type="button" id="fa-back">← Fatture</button>'+(f.lavoro?'<button type="button" id="fa-job">Apri il lavoro: '+E(f.lavoro.desc)+'</button>':'')+'</div>'+
+    '<h1>'+E(FA_TIPO[f.tipo])+' <span class="fa-num">n. '+E(f.numero)+'/'+faAnno(f)+'</span> '+faBadge(f.stato)+'</h1>'+
+    (f.stato=="scartata"?'<div class="card fa-err"><strong>Scartata dallo SdI.</strong> Correggi l\'errore indicato nella notifica e reinvia entro 5 giorni con lo stesso numero e la stessa data.</div>':'')+
+    '<div class="card"><h2 style="margin-top:0">Cliente</h2>'+cliH+'</div>'+
+    '<div class="card"><h2 style="margin-top:0">Documento</h2><div class="fa-grid">'+
+      '<label>Data<input type="date" id="fa-d" value="'+E(f.data)+'"></label><label>Numero<input type="number" min="1" id="fa-n" value="'+E(f.numero)+'"></label>'+
+      (nc?'<label class="w2">Fattura stornata<select id="fa-rs"><option value="">Scegli…</option>'+ser.map(function(x){return '<option value="'+x.id+'"'+(f.rif&&f.rif.id==x.id?" selected":"")+'>n. '+E(faNumTxt(x))+' del '+itDate(x.data)+' · '+E((x.cliente||{}).den||"")+' · '+eur(faTot(x))+'</option>'}).join("")+'</select></label>'+
+        '<label>N. fattura stornata<input id="fa-rn" value="'+E(f.rif&&f.rif.numero||"")+'"></label><label>Data fattura stornata<input type="date" id="fa-rd" value="'+E(f.rif&&f.rif.data||"")+'"></label>'
+       :'<label>Pagamento<select id="fa-mp">'+Object.keys(FA_MP).map(function(k){return '<option value="'+k+'"'+(f.pag.mp==k?" selected":"")+'>'+FA_MP[k]+'</option>'}).join("")+'</select></label><label>Scadenza<input type="date" id="fa-sc" value="'+E(f.pag.scad||f.data)+'"></label>'+
+        '<label class="fa-inc"><span><input type="checkbox" id="fa-pg"'+(f.pag.pagata?" checked":"")+'> Incassata</span><input type="date" id="fa-pd" value="'+E(f.pag.dataPag||"")+'"'+(f.pag.pagata?"":" hidden")+'></label>')+
+      '<label class="w2 fa-wide">Causale (facoltativa)<input id="fa-ca" value="'+E(f.causale||"")+'" placeholder="Es. riparazione monopattino Ninebot G30"></label></div></div>'+
+    '<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Righe</h2><label class="chk"><input type="checkbox" id="fa-lo"'+(f.lordo?" checked":"")+'> Prezzi IVA inclusa</label></div>'+
+      '<div class="wrap"><table class="fa-lines"><thead><tr><th>Descrizione</th><th>Q.tà</th><th>Prezzo '+(f.lordo?"(IVA incl.)":"(senza IVA)")+'</th><th>IVA</th><th></th></tr></thead><tbody id="fa-rows"></tbody></table></div>'+
+      '<div class="row" style="margin-top:8px"><button type="button" id="fa-add">+ Riga</button></div><div class="fa-tot" id="fa-tot"></div></div>'+
+    '<div class="card"><h2 style="margin-top:0">Verifica prima dell\'invio</h2><div class="fa-chk" id="fa-chk"></div>'+
+      '<div class="fa-act"><button type="button" id="fa-sv">Salva</button><button type="button" id="fa-x">Scarica XML</button><button type="button" id="fa-pdf">Copia di cortesia</button><button type="button" class="p" id="fa-sdi">Invia allo SdI</button>'+(f.nuova||f.stato!="bozza"?"":'<button type="button" class="d" id="fa-del">Elimina bozza</button>')+'</div>'+
+      '<p class="fa-note">Per ora «Invia allo SdI» scarica l\'XML e apre il portale dell\'Agenzia. Con il Pi (fase 3) lo stesso tasto spedirà via PEC e leggerà l\'esito da solo.</p></div>';
+  function $(s){return box.querySelector(s)}
+  var tb=$("#fa-rows");
+  (f.righe||[]).forEach(function(r,i){var tr=h("tr");
+    tr.innerHTML='<td><input data-r="desc" value="'+E(r.desc||"")+'" placeholder="Descrizione"></td><td><input data-r="qta" inputmode="decimal" value="'+E(r.qta)+'"></td><td><input data-r="prezzo" inputmode="decimal" value="'+E(r.prezzo)+'" placeholder="0,00"></td>'+
+      '<td><select data-r="iva">'+[22,10,5,4,0].map(function(a){return '<option value="'+a+'"'+(faNum(r.iva)==a?" selected":"")+'>'+a+'%</option>'}).join("")+'</select>'+(faNum(r.iva)?'':'<select data-r="natura"><option value="">Natura…</option>'+Object.keys(FA_NAT).map(function(k){return '<option value="'+k+'"'+(r.natura==k?" selected":"")+'>'+FA_NAT[k]+'</option>'}).join("")+'</select>')+'</td>'+
+      '<td><button type="button" class="d" title="Togli la riga">✕</button></td>';
+    tr.querySelectorAll("[data-r]").forEach(function(x){x.addEventListener(x.tagName=="SELECT"?"change":"input",function(){var k=x.dataset.r;r[k]=k=="desc"||k=="natura"?x.value:x.value.replace(",",".");if(k=="iva"){r.iva=+x.value;if(r.iva)delete r.natura;render();auto();return}upd()})});
+    tr.querySelector("button").onclick=function(){f.righe.splice(i,1);render();auto()};tb.appendChild(tr)});
+  function upd(){var C=faCalc(f),K=faCheck(f);
+    $("#fa-tot").innerHTML='<span>Imponibile '+eur(C.imp)+'</span><span>IVA '+eur(C.iva)+'</span><b>Totale '+eur(C.tot)+'</b>';
+    $("#fa-chk").innerHTML=K.e.map(function(x){return '<div class="e">✕ '+E(x)+'</div>'}).join("")+K.w.map(function(x){return '<div class="w">! '+E(x)+'</div>'}).join("")+K.ok.map(function(x){return '<div class="o">✓ '+E(x)+'</div>'}).join("");
+    $("#fa-x").disabled=$("#fa-sdi").disabled=!!K.e.length;auto()}
+  upd();
+  $("#fa-back").onclick=function(){if(S.faDraft===f&&!f.nuova)faSave(f,true);S.faDraft=null;faGo("")};
+  if($("#fa-job"))$("#fa-job").onclick=function(){var L=f.lavoro;S.faDraft=null;S.view=null;S.fx="";S.sel=L.cid;S.tab=L.mid;render();window.scrollTo(0,0)};
+  if(c){$("#fa-cc").onclick=function(){S.faCq=c.den||"";f.cliente=null;f.clienteId=null;render()};faCliBind(box,c,function(k){if(k=="naz")render();else upd()})}
+  else{var q=$("#fa-cq"),cr=$("#fa-cr");
+    function res(){var L=faCliSearch(q.value,8);cr.innerHTML="";if(!q.value.trim())return;var dd=h("div",{class:"fa-dd"});
+      L.forEach(function(x){var it=h("div",{class:"item",onclick:function(){f.cliente=faSnap(x);f.clienteId=x.id;S.faCq="";render();auto()}});it.innerHTML=faCliRow(x);dd.appendChild(it)});
+      if(!L.length)dd.appendChild(h("div",{class:"item mu"},["Nessun cliente trovato in anagrafica: usa «+ Nuovo cliente»."]));
+      if(/^\d{11}$/.test(digits(q.value))&&digits(q.value)==q.value.replace(/\s/g,"")){var v=h("div",{class:"item"});v.innerHTML='<div><strong>Cerca la P.IVA su VIES</strong><div class="mu">Registro europeo: ragione sociale e indirizzo. La ricerca automatica arriverà col Pi (fase 3).</div></div><a class="btnlike" href="'+FA_VIES+'" target="_blank" rel="noopener">Apri VIES ↗</a>';dd.appendChild(v)}
+      cr.appendChild(dd)}
+    q.oninput=function(){S.faCq=q.value;res()};res();
+    $("#fa-cn").onclick=function(){var v=q.value.trim(),d=digits(v),nc2={id:"fc"+uid()+uid()};
+      if(/^\d{11}$/.test(d)&&d.length==v.replace(/\s/g,"").length)nc2.piva=d;else if(faCFok(v.replace(/\s/g,"")))nc2.cf=v.replace(/\s/g,"").toUpperCase();else if(v)nc2.den=v;
+      if(!nc2.den&&f.lavoro&&f.lavoro.cli)nc2.den=f.lavoro.cli;if(f.lavoro&&f.lavoro.tel)nc2.tel=f.lavoro.tel;nc2.naz="IT";
+      FA.cli.push(nc2);persistFc();f.cliente=faSnap(nc2);f.clienteId=nc2.id;S.faCq="";render();auto()};
+    if(!S.faCq)setTimeout(function(){q.focus()},50)}
+  $("#fa-d").onchange=function(e){var old=faAnno(f);f.data=e.target.value;if(faAnno(f)!=old&&f.stato=="bozza")f.numero=faNext(f.tipo,faAnno(f),f.id);if(f.pag&&(!f.pag.scad||f.pag.scad<f.data))f.pag.scad=f.data;render();auto()};
+  $("#fa-n").oninput=function(e){f.numero=parseInt(e.target.value,10)||"";upd()};
+  $("#fa-ca").oninput=function(e){f.causale=e.target.value;upd()};
+  if(nc){$("#fa-rs").onchange=function(e){var o=FA.list.find(function(x){return x.id==e.target.value});if(!o)return;f.rif={id:o.id,numero:String(o.numTxt||o.numero),data:o.data};if(!f.cliente&&o.cliente){f.cliente=faClone(o.cliente);f.clienteId=o.clienteId||null}
+      if(!(f.righe||[]).some(function(r){return r.desc||faNum(r.prezzo)})){f.lordo=!o.storico&&o.lordo;f.righe=faClone(o.righe||[])}if(!f.causale)f.causale="Storno della fattura n. "+faNumTxt(o)+" del "+itDate(o.data);render();auto()};
+    $("#fa-rn").oninput=function(e){f.rif=f.rif||{};f.rif.numero=e.target.value.trim();delete f.rif.id;upd()};
+    $("#fa-rd").onchange=function(e){f.rif=f.rif||{};f.rif.data=e.target.value;upd()}}
+  else{$("#fa-mp").onchange=function(e){f.pag.mp=e.target.value;upd()};$("#fa-sc").onchange=function(e){f.pag.scad=e.target.value;upd()};
+    $("#fa-pg").onchange=function(e){f.pag.pagata=e.target.checked;if(f.pag.pagata&&!f.pag.dataPag)f.pag.dataPag=today();render();auto()};
+    $("#fa-pd").onchange=function(e){f.pag.dataPag=e.target.value;auto()}}
+  $("#fa-lo").onchange=function(e){var C=faCalc(f);f.lordo=e.target.checked;C.L.forEach(function(l){if(l.al)l.r.prezzo=f.lordo?faR2(l.pu*(1+l.al/100)):Math.round(l.pu*1e6)/1e6});render();auto()};
+  $("#fa-add").onclick=function(){f.righe.push({desc:"",qta:1,prezzo:"",iva:22});render();var L=box.ownerDocument.querySelectorAll('[data-r="desc"]');if(L.length)L[L.length-1].focus()};
+  $("#fa-sv").onclick=function(){faSave(f,true);S.faDraft=null;faGo("")};
+  $("#fa-x").onclick=function(){faSave(f,true);faDownload(faFile(f),faXML(f))};
+  $("#fa-pdf").onclick=function(){faSave(f,true);faGo("pdf:"+f.id)};
+  $("#fa-sdi").onclick=function(){faSend(f)};
+  if($("#fa-del"))$("#fa-del").onclick=function(){faDel(f)};
+  return [box]}
+
+function faDocView(){
+  var id=S.fx.slice(4),f=FA.list.find(function(x){return x.id==id});if(!f){S.fx="";return faHome()}
+  var box=h("div",{class:"fa"}),p=f.pag||{},nc=FA.list.filter(function(x){return x.tipo=="TD04"&&x.rif&&x.rif.id==f.id});
+  var stati=["da_inviare","inviata","consegnata","mancata","scartata"];
+  box.innerHTML='<div class="navrow no-print"><button type="button" id="fa-back">← Fatture</button>'+(f.lavoro?'<button type="button" id="fa-job">Apri il lavoro: '+E(f.lavoro.desc)+'</button>':'')+'</div>'+
+    '<h1>'+E(FA_TIPO[f.tipo])+' <span class="fa-num">n. '+E(faNumTxt(f))+'</span> '+faBadge(f.stato)+'</h1>'+
+    '<div class="card"><div class="fa-grid">'+
+      (f.storico?'<div class="w2 fa-wide mu">Importata da Fatture in Cloud. L\'XML originale è nell\'archivio ZIP'+(f.file?': <code>'+E(f.file)+'</code>':'')+'.</div>':
+       '<label>Esito SdI<select id="fa-st">'+stati.map(function(s){return '<option value="'+s+'"'+(f.stato==s?" selected":"")+'>'+faStLab(s)+'</option>'}).join("")+'</select></label>')+
+      (f.tipo=="TD01"?'<label class="fa-inc"><span><input type="checkbox" id="fa-pg"'+(p.pagata?" checked":"")+'> Incassata</span><input type="date" id="fa-pd" value="'+E(p.dataPag||"")+'"'+(p.pagata?"":" hidden")+'></label>':'')+
+      (f.fileSdi?'<div class="mu">File inviato: <code>'+E(f.fileSdi)+'</code>'+(f.dataInvio?' il '+itDate(f.dataInvio):'')+'</div>':'')+
+      (nc.length?'<div class="w2 fa-wide">Stornata da: '+nc.map(function(x){return '<a href="#" data-o="'+x.id+'">nota di credito n. '+E(faNumTxt(x))+'</a>'}).join(", ")+'</div>':'')+
+      (f.tipo=="TD04"&&f.rif?'<div class="w2 fa-wide">Storna la fattura n. '+E(f.rif.numero)+' del '+itDate(f.rif.data)+'</div>':'')+
+    '</div><div class="fa-act"><button type="button" class="p" id="fa-pdf">Copia di cortesia</button>'+(f.storico?'':'<button type="button" id="fa-x">Scarica XML</button>')+
+      (faEditable(f)?'<button type="button" id="fa-ed">'+(f.stato=="scartata"?"Correggi e reinvia":"Modifica")+'</button>':'')+(f.tipo=="TD01"?'<button type="button" id="fa-nc">Crea nota di credito</button>':'')+'</div>'+
+    (f.stato=="mancata"?'<p class="fa-note">Mancata consegna: la fattura è emessa e valida. Il cliente la trova nel suo cassetto fiscale; dagli la copia di cortesia.</p>':'')+'</div>'+
+    '<div class="sheet-wrap"><div class="sheet">'+faSheetH(f)+'</div></div>';
+  function $(s){return box.querySelector(s)}
+  $("#fa-back").onclick=function(){faGo("")};
+  if($("#fa-job"))$("#fa-job").onclick=function(){var L=f.lavoro;S.view=null;S.fx="";S.sel=L.cid;S.tab=L.mid;render();window.scrollTo(0,0)};
+  if($("#fa-st"))$("#fa-st").onchange=function(e){faSetStato(f,e.target.value);render()};
+  if($("#fa-pg")){$("#fa-pg").onchange=function(e){f.pag=f.pag||{};f.pag.pagata=e.target.checked;if(f.pag.pagata&&!f.pag.dataPag)f.pag.dataPag=today();faSave(f)};$("#fa-pd").onchange=function(e){f.pag.dataPag=e.target.value;faSave(f,true)}}
+  $("#fa-pdf").onclick=function(){faGo("pdf:"+f.id)};
+  if($("#fa-x"))$("#fa-x").onclick=function(){faDownload(f.fileSdi&&f.stato!="scartata"?f.fileSdi:faFile(f),faXML(f))};
+  if($("#fa-ed"))$("#fa-ed").onclick=function(){faOpen(f)};
+  if($("#fa-nc"))$("#fa-nc").onclick=function(){faNC(f)};
+  box.querySelectorAll("[data-o]").forEach(function(a){a.onclick=function(e){e.preventDefault();var o=FA.list.find(function(x){return x.id==a.dataset.o});if(o)faOpen(o)}});
+  return [box]}
+
+function faSheetH(f){
+  var c=f.cliente||{},ced=faSet().ced,C=faCalc(f),p=f.pag||{},logo=(S.off&&S.off.logo)||"logo.png",it=(c.naz||"IT")=="IT";
+  function m(n){return eur(n)}
+  var tit=(f.tipo=="TD04"?"Nota di credito":"Fattura")+" n. "+E(faNumTxt(f))+" del "+itDate(f.data);
+  return '<div class="fa-sh-top"><img src="'+E(logo)+'" alt="" class="fa-sh-logo"><div class="fa-sh-ced"><b>'+E(ced.den||"")+'</b><br>'+E(ced.ind||"")+'<br>'+E([ced.cap,ced.com,ced.prov?"("+ced.prov+")":""].filter(Boolean).join(" "))+
+      (ced.piva?'<br>P.IVA '+E(ced.piva):'')+(ced.cf&&ced.cf!=ced.piva?' · C.F. '+E(ced.cf):'')+(ced.tel?'<br>Tel. '+E(ced.tel):'')+(ced.email?' · '+E(ced.email):'')+'</div></div>'+
+    '<div class="fa-sh-tit"><h2>'+tit+'</h2>'+(f.tipo=="TD04"&&f.rif?'<div>Storno della fattura n. '+E(f.rif.numero)+' del '+itDate(f.rif.data)+'</div>':'')+'</div>'+
+    '<div class="fa-sh-cli"><div class="fa-sh-l">Cliente</div><b>'+E(c.den||"")+'</b><br>'+E(c.ind||"")+'<br>'+E([c.cap,c.com,c.prov&&it?"("+c.prov+")":"",it?"":c.naz].filter(Boolean).join(" "))+
+      (c.piva?'<br>P.IVA '+E(c.piva):'')+(c.cf&&c.cf!=c.piva?(c.piva?' · ':'<br>')+'C.F. '+E(c.cf):'')+'<br><span class="fa-sh-mu">Codice destinatario '+E(faSdi(c))+(c.pec?' · PEC '+E(c.pec):'')+'</span></div>'+
+    '<table class="fa-sh-t"><thead><tr><th>Descrizione</th><th>Q.tà</th><th>Prezzo</th><th>IVA</th><th>Importo</th></tr></thead><tbody>'+
+      C.L.map(function(l){return '<tr><td>'+E(l.r.desc||"")+'</td><td>'+String(faR2(l.q)).replace(".",",")+'</td><td>'+m(l.pu)+'</td><td>'+(l.nat?E(l.nat):faR2(l.al)+"%")+'</td><td>'+m(l.pt)+'</td></tr>'}).join("")+'</tbody></table>'+
+    '<div class="fa-sh-bot"><div class="fa-sh-pag">'+
+      (f.tipo=="TD01"?'<div class="fa-sh-l">Pagamento</div>'+E(FA_MP[p.mp]||p.mp||"")+(p.scad?' · scadenza '+itDate(p.scad):'')+(p.mp=="MP05"&&ced.iban?'<br>IBAN '+E(ced.iban):'')+(p.pagata?'<br><b>Pagata'+(p.dataPag?' il '+itDate(p.dataPag):'')+'</b>':''):'')+
+      (f.causale?'<div class="fa-sh-l" style="margin-top:3mm">Causale</div>'+E(f.causale):'')+
+      '<table class="fa-sh-r"><tr><th>Aliquota</th><th>Imponibile</th><th>Imposta</th></tr>'+C.R.map(function(r){return '<tr><td>'+(r.nat?E(r.nat+" "+(r.rif||"")):faR2(r.al)+"%")+'</td><td>'+m(r.imp)+'</td><td>'+m(r.iva)+'</td></tr>'}).join("")+'</table></div>'+
+      '<div class="fa-sh-tot"><div>Imponibile <span>'+m(C.imp)+'</span></div><div>IVA <span>'+m(C.iva)+'</span></div>'+(C.bollo?'<div>Bollo virtuale <span>assolto</span></div>':'')+'<div class="big">Totale <span>'+m(C.tot)+'</span></div></div></div>'+
+    '<div class="fa-sh-foot">Copia di cortesia priva di valore fiscale. L\'originale elettronico è stato trasmesso al Sistema di Interscambio ed è disponibile nell\'area riservata del cliente sul sito dell\'Agenzia delle Entrate (art. 21 DPR 633/72).</div>'}
+function faPdf(){
+  var id=S.fx.slice(4),f=(S.faDraft&&S.faDraft.id==id)?S.faDraft:FA.list.find(function(x){return x.id==id});if(!f){S.fx="";return faHome()}
+  var box=h("div");
+  box.innerHTML='<div class="no-print"><div class="navrow"><button type="button" id="fa-back">← Torna al documento</button><button type="button" class="p" id="fa-pr">Stampa o salva PDF</button></div><p class="mu" style="margin:0 0 10px">Nella finestra di stampa scegli «Salva come PDF» per mandarla su WhatsApp o per email.</p></div><div class="sheet-wrap"><div class="sheet fa-sheet">'+faSheetH(f)+'</div></div>';
+  box.querySelector("#fa-back").onclick=function(){history.back()};
+  box.querySelector("#fa-pr").onclick=function(){var t=document.title;document.title=(f.tipo=="TD04"?"Nota di credito ":"Fattura ")+faNumTxt(f).replace("/","-")+" "+((f.cliente||{}).den||"");window.print();setTimeout(function(){document.title=t},500)};
+  return [box]}
+
+function faAnag(){
+  var box=h("div");S.faAq=S.faAq||"";
+  box.innerHTML='<div class="row" style="margin-bottom:10px"><input id="fa-aq" type="search" placeholder="Cerca: nome, P.IVA, codice fiscale o telefono" value="'+E(S.faAq)+'"><button type="button" class="p" id="fa-an">+ Nuovo cliente</button></div><div class="card fa-list" id="fa-al"></div>';
+  function list(){var q=S.faAq.trim(),L=q?faCliSearch(q,200):FA.cli.slice().sort(function(a,b){return norm(a.den)<norm(b.den)?-1:1}),el=box.querySelector("#fa-al");
+    el.innerHTML=L.length?"":'<p class="mu" style="margin:0">Nessun cliente'+(q?" trovato":" in anagrafica: importa l'archivio da Impostazioni")+'.</p>';
+    L.forEach(function(c){var d=h("div",{class:"item",onclick:function(){faGo("cli:"+c.id)}});d.innerHTML=faCliRow(c);el.appendChild(d)})}
+  list();
+  box.querySelector("#fa-aq").oninput=function(e){S.faAq=e.target.value;list()};
+  box.querySelector("#fa-an").onclick=function(){var q=S.faAq.trim(),c={id:"fc"+uid()+uid(),naz:"IT"};if(/^\d{11}$/.test(q))c.piva=q;else if(q)c.den=q;FA.cli.push(c);persistFc();faGo("cli:"+c.id)};
+  return box}
+function faCliEdit(){
+  var id=S.fx.slice(4),c=FA.cli.find(function(x){return x.id==id});if(!c){S.fx="anag";return faHome()}
+  var box=h("div",{class:"fa"}),D=FA.list.filter(function(f){return f.clienteId==c.id}).sort(function(a,b){return a.data<b.data?1:-1}),I=faCliIssues(c);
+  box.innerHTML='<div class="navrow"><button type="button" id="fa-back">← Anagrafica</button></div><h1>'+E(c.den||"Nuovo cliente")+'</h1>'+
+    '<div class="card">'+faCliFields(c,"cli")+'<p class="fa-note" id="fa-ci">'+(I.length?'Per fatturare manca: '+E(I.join(", ")):'Pronto per fatturare.')+'</p>'+
+    '<div class="fa-act"><button type="button" class="p" id="fa-nf">Nuova fattura</button>'+(D.length?'':'<button type="button" class="d" id="fa-cd">Elimina cliente</button>')+'</div></div>'+
+    '<h2>Documenti ('+D.length+')</h2><div class="card fa-list" id="fa-cl">'+(D.length?'':'<p class="mu" style="margin:0">Nessun documento.</p>')+'</div>';
+  var el=box.querySelector("#fa-cl");
+  D.forEach(function(f){var d=h("div",{class:"item fa-row",onclick:function(){faOpen(f)}});d.innerHTML='<div><strong>'+E(faTitle(f))+'</strong><div class="mu">'+itDate(f.data)+'</div></div><div class="fa-r"><span class="fa-amt">'+eur(faTot(f))+'</span><span>'+faBadge(f.stato)+(faDaIncassare(f)?' <span class="fa-b ko">da incassare</span>':'')+'</span></div>';el.appendChild(d)});
+  faCliBind(box,c,function(){persistFc();var I2=faCliIssues(c);box.querySelector("#fa-ci").textContent=I2.length?"Per fatturare manca: "+I2.join(", "):"Pronto per fatturare."});
+  box.querySelector("#fa-back").onclick=function(){faGo("anag")};
+  box.querySelector("#fa-nf").onclick=function(){faNewDoc("TD01",c)};
+  var dl=box.querySelector("#fa-cd");if(dl)dl.onclick=function(){if(!confirm("Eliminare "+(c.den||"questo cliente")+" dall'anagrafica fatture?"))return;FA.cli=FA.cli.filter(function(x){return x.id!=c.id});persistFc();faGo("anag")};
+  return [box]}
+
+function faSetView(){
+  var s=faSet(),c=s.ced,box=h("div",{class:"fa"}),y=new Date().getFullYear();
+  var F=[["den","Ragione sociale o nome","w2"],["piva","Partita IVA"],["cf","Codice fiscale"],["ind","Indirizzo e civico","w2"],["cap","CAP"],["com","Comune"],["prov","Provincia"],["tel","Telefono"],["email","Email"],["iban","IBAN (per i bonifici)","w2"]];
+  box.innerHTML='<div class="card"><h2 style="margin-top:0">Dati dell\'officina (cedente)</h2><div class="fa-grid">'+F.map(function(x){return '<label class="'+(x[2]||"")+'">'+x[1]+'<input data-s="'+x[0]+'" value="'+E(c[x[0]]||"")+'"></label>'}).join("")+
+      '<label>Regime fiscale<select data-s="regime">'+[["RF01","RF01 · ordinario"],["RF19","RF19 · forfettario"]].map(function(r){return '<option value="'+r[0]+'"'+((c.regime||"RF01")==r[0]?" selected":"")+'>'+r[1]+'</option>'}).join("")+'</select></label></div></div>'+
+    '<div class="card"><h2 style="margin-top:0">Fatture nuove</h2><div class="fa-grid">'+
+      '<label>Pagamento predefinito<select id="fs-mp">'+Object.keys(FA_MP).map(function(k){return '<option value="'+k+'"'+(s.mp==k?" selected":"")+'>'+FA_MP[k]+'</option>'}).join("")+'</select></label>'+
+      '<label class="fa-inc"><span><input type="checkbox" id="fs-lo"'+(s.lordo?" checked":"")+'> Prezzi IVA inclusa</span></label>'+
+      '<label>Ultima fattura '+y+' fuori dal gestionale<input type="number" min="0" id="fs-b1" value="'+E(s.base["TD01-"+y]||0)+'"></label><label>Ultima nota di credito '+y+'<input type="number" min="0" id="fs-b4" value="'+E(s.base["TD04-"+y]||0)+'"></label></div>'+
+      '<p class="fa-note">Prossimi numeri: fattura '+faNext("TD01",y)+'/'+y+', nota di credito '+faNext("TD04",y)+'/'+y+'. A gennaio la numerazione riparte da 1 da sola.</p></div>'+
+    '<div class="card"><h2 style="margin-top:0">Postino per lo SdI (Raspberry Pi)</h2><div class="fa-grid"><label class="w2">Indirizzo del Pi<input disabled placeholder="Fase 3: invio PEC, esiti, fatture fornitori, SumUp e VIES"></label></div>'+
+      '<p class="fa-note">Finché il Pi non è collegato, «Invia allo SdI» scarica l\'XML e apre il portale Fatture e Corrispettivi. Il controllo P.IVA su VIES si fa dal link accanto al campo.</p></div>'+
+    '<div class="card"><h2 style="margin-top:0">Archivio</h2><div id="fs-imp"></div><div class="row" style="margin-top:10px"><button type="button" id="fs-bk">Scarica backup fatture</button><span class="mu">Separato dal backup dell\'officina.</span></div></div>';
+  box.querySelector("#fs-imp").appendChild(faImportCard());
+  var t=null;function sv(){clearTimeout(t);t=setTimeout(persistFs,500)}
+  box.querySelectorAll("[data-s]").forEach(function(i){i.addEventListener("change",function(){var k=i.dataset.s,v=i.value.trim();if(/^(piva|cf|prov|cap|iban)$/.test(k))v=v.toUpperCase().replace(/\s/g,"");i.value=v;c[k]=v;if(!c.naz)c.naz="IT";sv()})});
+  box.querySelector("#fs-mp").onchange=function(e){s.mp=e.target.value;sv()};
+  box.querySelector("#fs-lo").onchange=function(e){s.lordo=e.target.checked;sv()};
+  box.querySelector("#fs-b1").onchange=function(e){s.base["TD01-"+y]=parseInt(e.target.value,10)||0;persistFs();render()};
+  box.querySelector("#fs-b4").onchange=function(e){s.base["TD04-"+y]=parseInt(e.target.value,10)||0;persistFs();render()};
+  box.querySelector("#fs-bk").onclick=faBackup;
+  return box}
+/* ===================== FINE FATTURE ===================== */
+
 /* ===================== CLOUD (Firebase) ===================== */
 /* >>> INCOLLA QUI LA CONFIGURAZIONE DI FIREBASE (Impostazioni progetto → Le tue app → Configurazione SDK) <<< */
 var FB_CONFIG={apiKey:"AIzaSyAoC-He8K-fwipsjRQGVjf9G9HbeKnd8d4",authDomain:"gestionale-officina-61aa2.firebaseapp.com",projectId:"gestionale-officina-61aa2",storageBucket:"gestionale-officina-61aa2.firebasestorage.app",messagingSenderId:"228527593106",appId:"1:228527593106:web:e437d0bcf8131f06d7b84b"};
 /* >>> FINE CONFIGURAZIONE <<< */
-var CL={db:null,user:null,known:{clienti:{},preventivi:{}},ready:{},writes:0,offline:!navigator.onLine,booted:false,pending:false};
+var CL={db:null,user:null,known:{clienti:{},preventivi:{},ordini:{},fatture:{},fclienti:{}},ready:{},writes:0,offline:!navigator.onLine,booted:false,pending:false};
 function stable(o){if(Array.isArray(o))return "["+o.map(stable).join(",")+"]";if(o&&typeof o=="object")return "{"+Object.keys(o).filter(function(k){return o[k]!==undefined}).sort().map(function(k){return JSON.stringify(k)+":"+stable(o[k])}).join(",")+"}";return JSON.stringify(o===undefined?null:o)}
 function cloudSync(col,arr){
   if(!CL.db||!CL.booted)return;
@@ -1579,7 +2059,7 @@ function cloudSync(col,arr){
   Object.keys(K).forEach(function(id){if(!seen[id]){HC.push({col:col,id:id,b:K[id],a:null});delete K[id];ops.push(["del",id])}});
   histRec(HC);
   for(var i=0;i<ops.length;i+=400){(function(chunk){var b=CL.db.batch();chunk.forEach(function(op){var r=CL.db.collection(col).doc(op[1]);if(op[0]=="set")b.set(r,op[2]);else b.delete(r)});
-    CL.writes++;setSync();b.commit().then(function(){CL.writes--;setSync()},function(e){CL.writes--;setSync();cloudErr(e,true)})})(ops.slice(i,i+400))}
+    CL.writes++;setSync();b.commit().then(function(){CL.writes--;setSync()},function(e){CL.writes--;setSync();if(col=="fatture"||col=="fclienti")faErr(e);else cloudErr(e,true)})})(ops.slice(i,i+400))}
 }
 function persist(){cloudSync("clienti",S.clients)}
 function persistPv(){cloudSync("preventivi",S.prev)}
@@ -1647,7 +2127,7 @@ function boot(){
   db.enablePersistence().catch(function(){});
   var unsub=[];
   firebase.auth().onAuthStateChanged(function(u){
-    unsub.forEach(function(f){f()});unsub=[];CL.user=u;CL.booted=false;CL.ready={};CL.known={clienti:{},preventivi:{},ordini:{}};S.clients=[];S.prev=[];S.off={};S.ordini=[];S.sel=null;S.view=null;S.pv=null;
+    unsub.forEach(function(f){f()});unsub=[];CL.user=u;CL.booted=false;CL.ready={};CL.known={clienti:{},preventivi:{},ordini:{},fatture:{},fclienti:{}};FA.list=[];FA.cli=[];FA.set={};FA.err=null;S.faDraft=null;S.clients=[];S.prev=[];S.off={};S.ordini=[];S.sel=null;S.view=null;S.pv=null;
     var ub=document.getElementById("utente");
     if(!u){if(ub)ub.hidden=true;screen('<img src="logo.png" alt="E-Duck Garage" class="login-logo"><p>Accedi con il tuo account Google per vedere clienti, lavori e preventivi, sincronizzati su tutti i dispositivi.</p><div class="row"><button class="p" id="sc-in">Accedi con Google</button></div>');return}
     if(ub){ub.hidden=false;ub.textContent="Esci";ub.title="Collegato come "+u.email}
@@ -1655,6 +2135,8 @@ function boot(){
     unsub.push(listen("clienti",function(s){applyCol("clienti",S.clients,s)}));
     unsub.push(listen("preventivi",function(s){applyCol("preventivi",S.prev,s)}));
     unsub.push(listen("ordini",function(s){applyCol("ordini",S.ordini,s)}));
+    unsub.push(faListen("fatture"));unsub.push(faListen("fclienti"));
+    unsub.push(CL.db.collection("impostazioni").doc("fatture").onSnapshot(function(d){if(d.metadata.hasPendingWrites)return;replaceIn(FA.set,d.exists?d.data():{});refresh()},faErr));
     unsub.push(CL.db.collection("impostazioni").doc("officina").onSnapshot(function(d){if(d.metadata.hasPendingWrites&&CL.ready.impostazioni)return;replaceIn(S.off,d.exists?d.data():{});HIST.offK=stable(S.off);if(!CL.ready.impostazioni){CL.ready.impostazioni=true;tryBoot()}else refresh()},function(e){cloudErr(e)}));
   });
   document.getElementById("utente").onclick=function(){if(confirm("Uscire dall'account "+(CL.user&&CL.user.email)+"?"))firebase.auth().signOut()};
