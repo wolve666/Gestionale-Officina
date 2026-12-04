@@ -1511,7 +1511,7 @@ function settingsView(){
   prev();return [box];
 }
 /* ===================== VERSIONE ===================== */
-var APP_VERSION="26";
+var APP_VERSION="27";
 (function(){
   var b=document.getElementById("ver"),nuova=null;
   function show(){b.classList.toggle("new",!!nuova);b.innerHTML=nuova?'<span class="vd">v'+APP_VERSION+' → v'+nuova+' · Aggiorna</span><span class="vm">↻ v'+nuova+'</span>':"v"+APP_VERSION;b.title=nuova?"È disponibile la versione "+nuova+": tocca per aggiornare":"Versione "+APP_VERSION+" (la più recente)"}
@@ -2148,7 +2148,7 @@ function siEditor(){
       '<div class="fa-grid" style="margin-top:10px"><label>Monopattino<select id="si-ms"'+dis+'>'+M.map(function(m){return '<option value="'+m.id+'"'+((s.mono||{}).id==m.id?" selected":"")+'>'+E(m.nome||"Monopattino")+(m.targa?" · "+E(m.targa):"")+'</option>'}).join("")+'<option value=""'+(!(s.mono||{}).id?" selected":"")+'>Altro…</option></select></label>'+
       (!(s.mono||{}).id?'<label>Descrizione monopattino<input id="si-mn" value="'+E((s.mono||{}).nome||"")+'"'+dis+'></label>':'')+'</div>'}
   else cliH='<div class="fa-grid"><label>Nome e cognome<input id="si-n" value="'+E((s.cli||{}).nome||"")+'" autocomplete="off"'+dis+'></label><label>Telefono<input id="si-t" type="tel" value="'+E((s.cli||{}).tel||"")+'" autocomplete="off"'+dis+'></label><label class="w2">Monopattino<input id="si-mn" value="'+E((s.mono||{}).nome||"")+'"'+dis+'></label></div><div id="si-cr"></div>';
-  box.innerHTML='<div class="navrow"><button type="button" id="si-back">← '+(S.siFrom?"Scheda cliente":"Schede intervento")+'</button><button type="button" id="si-pr">Stampa scheda</button>'+
+  box.innerHTML='<div class="navrow"><button type="button" id="si-back">← '+(S.siFrom?"Scheda cliente":"Schede intervento")+'</button><button type="button" id="si-pr">Stampa o invia</button>'+
       (lk?'<button type="button" class="p" id="si-fa">Apri '+E(faTitle(fa))+'</button>':'<button type="button" class="p" id="si-conv">Converti in fattura</button><button type="button" class="d" id="si-del">Elimina</button>')+'</div>'+
     '<h1>Scheda intervento n. '+E(siNumTxt(s))+'</h1>'+
     (s.lavoro?'<div class="row" style="margin:-4px 0 12px"><button type="button" class="chip si-link" id="si-job">Da lavoro del '+itDate(s.lavoro.ap)+' · '+E(s.lavoro.desc)+(job?' →':' (non più presente)')+'</button></div>':'')+
@@ -2211,7 +2211,7 @@ function siPrint(){
   var O=S.off||{},c=siCli(s),cli=c?{nome:c.nome,tel:c.telefono}:(s.cli||{}),mono=s.mono||{},box=h("div");
   var contatti=[O.indirizzo,O.tel?"Tel. "+O.tel:"",O.email,O.piva?"P. IVA "+O.piva:""].filter(Boolean).map(E).join(" · ");
   var R=(s.righe||[]).filter(function(r){return r.desc||faNum(r.prezzo)});
-  box.innerHTML='<div class="no-print"><div class="navrow"><button type="button" id="sp-back">← Torna alla scheda</button><button type="button" class="p" id="sp-go">Stampa</button></div><p class="mu" style="margin:0 0 10px">Nella finestra di stampa scegli «Salva come PDF» per mandarla su WhatsApp o per email.</p></div>'+
+  box.innerHTML='<div class="no-print"><div class="navrow"><button type="button" id="sp-back">← Torna alla scheda</button><button type="button" class="p" id="sp-go">Stampa</button><button type="button" id="sp-pdf">Invia PDF</button>'+(cli.tel?'<button type="button" id="sp-wa">WhatsApp al cliente</button>':'')+'</div><p class="mu" style="margin:0 0 10px">«Invia PDF» apre la condivisione del telefono (WhatsApp, email…); su PC scarica il file. «WhatsApp al cliente» manda il riepilogo come testo al suo numero.</p></div>'+
     '<div class="sheet-wrap"><div class="sheet si-sheet">'+
     '<div class="sh-head"><div class="sh-brand">'+(O.logo?'<img src="'+O.logo+'" alt="" class="sh-logo">':'')+'<div><div class="sh-name">'+E(O.nome||"E-Duck Garage")+'</div><div class="sh-contact">'+contatti+'</div></div></div>'+
       '<div class="sh-doc"><div class="sh-doctype">Scheda intervento</div><div>N. '+E(siNumTxt(s))+'</div><div>Data '+itDate(s.data)+'</div></div></div><div class="sh-tape"></div>'+
@@ -2226,7 +2226,28 @@ function siPrint(){
     '</div></div>';
   box.querySelector("#sp-back").onclick=function(){siGo("ed:"+s.id)};
   box.querySelector("#sp-go").onclick=function(){window.print()};
+  box.querySelector("#sp-pdf").onclick=function(){siPdf(s,box.querySelector(".si-sheet"),this)};
+  var wa=box.querySelector("#sp-wa");if(wa)wa.onclick=function(){window.open("https://wa.me/"+telIntl(cli.tel)+"?text="+encodeURIComponent(siMsg(s)),"_blank","noopener")};
   return [box]}
+function siMsg(s){var O=S.off||{},c=siCli(s),n=c?c.nome:(s.cli||{}).nome,mono=s.mono||{};
+  var R=(s.righe||[]).filter(function(r){return r.desc||faNum(r.prezzo)});
+  return ["Ciao"+(n?" "+n.split(" ")[0]:"")+", ecco il riepilogo degli interventi"+(mono.nome?" sul tuo "+mono.nome:"")+":","",
+    "*Scheda intervento n. "+siNumTxt(s)+" del "+itDate(s.data)+"*"].concat(R.map(function(r){var q=faNum(r.qta)||1;return "• "+r.desc+(q!=1?" (x"+String(q).replace(".",",")+")":"")+": "+eur(q*faNum(r.prezzo))}))
+    .concat(["","*Totale: "+eur(siTot(s))+"* (IVA inclusa)"]).concat(s.note?["",s.note]:[]).concat(["",O.nome||"E-Duck Garage"]).join("\n")}
+var SI_LIB={};
+function siLib(u){return SI_LIB[u]||(SI_LIB[u]=new Promise(function(ok,ko){var x=document.createElement("script");x.src=u;x.onload=ok;x.onerror=function(){delete SI_LIB[u];ko(new Error("load"))};document.head.appendChild(x)}))}
+function siPdf(s,el,btn){
+  var lbl=btn.textContent,name="Scheda-intervento-"+String(s.num||"")+"-"+siAnno(s)+".pdf";btn.disabled=true;btn.textContent="Preparo il PDF…";
+  function end(){btn.disabled=false;btn.textContent=lbl}
+  Promise.all([siLib("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"),siLib("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js")])
+  .then(function(){return html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true,windowWidth:el.scrollWidth})})
+  .then(function(cv){var pdf=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),w=210,hh=cv.height*w/cv.width;if(hh>297){w=297*cv.width/cv.height;hh=297}
+    pdf.addImage(cv.toDataURL("image/jpeg",0.92),"JPEG",(210-w)/2,0,w,hh);var blob=pdf.output("blob"),file=null;
+    try{file=new File([blob],name,{type:"application/pdf"})}catch(e){}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]}))return navigator.share({files:[file],title:"Scheda intervento n. "+siNumTxt(s)}).catch(function(){});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)})
+  .catch(function(){alert("Non riesco a preparare il PDF: serve la connessione la prima volta. In alternativa usa Stampa → «Salva come PDF».")})
+  .then(end)}
 
 /* ---- tasti Documenti in home: in fila su PC, pannello dal basso sul telefono ---- */
 function docCnt(){
