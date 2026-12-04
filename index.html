@@ -609,6 +609,18 @@ details>summary{cursor:pointer}
   .si-r{grid-template-columns:80px minmax(0,1fr) 44px}.si-r .si-d{grid-column:1/-1}
   .si-sh-who{gap:8mm}
 }
+.lt tr.ro td{padding:10px 8px}.lt .num{text-align:right;white-space:nowrap;font-family:var(--fm)}
+.rbtn{padding:6px 10px;font-size:.95rem;line-height:1;background:none;border-color:transparent;color:var(--mu)}.rbtn:hover{border-color:var(--bd);color:var(--tx)}
+.rb2{white-space:nowrap}.lt tr.edr td{background:var(--sunk)}
+.addbox{border:1.5px dashed var(--bd);border-radius:10px;padding:12px;margin-top:12px}
+.addbox-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.addbox-h input{width:auto}
+.nl-r{display:grid;grid-template-columns:minmax(0,1fr) 130px 40px;gap:8px;margin-bottom:6px}
+button.lnk{background:none;border:0;padding:6px 0;color:var(--tx);text-decoration:underline;font-weight:600}
+.dsheet-bg.mg{align-items:center;justify-content:center;padding:16px}.mg-box{background:var(--card);width:100%;max-width:480px;border-radius:14px;border:1px solid var(--bd);padding:14px 18px 18px}
+.mg-box select{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--sunk);color:var(--tx);font:inherit}
+.mg-l{font-size:.8rem;font-weight:600;color:var(--mu);margin:12px 0 6px}.mg-n{display:flex!important;justify-content:flex-start!important;align-items:center;gap:10px;width:100%;margin:6px 0;text-align:left}.mg-n input{width:auto;margin:0}
+.mg-prev{background:var(--sunk);border-radius:8px;padding:10px 12px;font-size:.9rem;line-height:1.6}
+@media(max-width:700px){.nl-r{grid-template-columns:minmax(0,1fr) 100px 36px}.dsheet-bg.mg{align-items:flex-end;padding:0}.mg-box{max-width:none;border-radius:16px 16px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -723,7 +735,7 @@ function client(){
     var mnote=h("input",{placeholder:"Note (seriale, colore…)",value:m.note||"",onchange:function(e){m.note=e.target.value;persist()}});
     var del=h("button",{class:"d",onclick:function(){if(confirm("Eliminare «"+m.nome+"»?")){c.monopattini=c.monopattini.filter(function(x){return x.id!=m.id});S.tab=null;persist();render()}}},["Elimina"]);
     var mcar=h("input",{type:"checkbox",onchange:function(e){m.caricatore=e.target.checked;persist()}});mcar.checked=!!m.caricatore;
-    body.appendChild(h("div",{class:"row"},[mn,mtarga,mnote,h("label",{class:"chk",title:"Caricatore lasciato in officina"},[mcar,"Caricatore lasciato"]),del]));
+    body.appendChild(h("div",{class:"row"},[mn,mtarga,mnote,h("label",{class:"chk",title:"Caricatore lasciato in officina"},[mcar,"Caricatore lasciato"]),(c.monopattini||[]).length>1?h("button",{title:"Unisci due schede dello stesso monopattino",onclick:function(){mgOpen(c,m)}},["Accorpa con…"]):null,del]));
     var st=m.stato||0,lk=false;
     function setStato(i){jobStato(m,i)}
     function dt(lbl,k){var i=h("input",{type:"date",value:m[k]||"",onchange:function(e){m[k]=e.target.value;persist();render()}});i.disabled=lk;return h("label",{class:"dt mu"},[lbl,i])}
@@ -732,35 +744,51 @@ function client(){
     body.appendChild(h("div",{class:"row",style:"margin-top:8px"},drow));
     if(st==1&&digits(c.telefono))body.appendChild(h("div",{class:"crow"},[waPronto(c,m)]));
 
+    function pen(id){return h("button",{class:"rbtn",title:"Modifica",onclick:function(){S.edRow=id;render()}},["✎"])}
+    function okb(){return h("button",{class:"rbtn",title:"Fatto",onclick:function(){S.edRow=null;render()}},["✓"])}
     var rows=m.lavorazioni.slice().sort(function(a,b){return a.data<b.data?1:-1}).map(function(l){
-      return h("tr",{},[
-        h("td",{},[lk?itDate(l.data):h("input",{type:"date",value:l.data||"",onchange:function(e){l.data=e.target.value;persist();render()}})]),
-        h("td",{},[lk?(l.desc||"—"):h("input",{value:l.desc||"",onchange:function(e){l.desc=e.target.value;persist()}})]),
-        h("td",{style:"width:110px"},[lk?eur(l.costo):h("input",{type:"number",step:"0.01",min:"0",value:l.costo,onchange:function(e){l.costo=parseFloat(e.target.value)||0;persist();render()}})]),
-        h("td",{},[lk?null:h("button",{class:"d",onclick:function(){m.lavorazioni=m.lavorazioni.filter(function(x){return x.id!=l.id});persist();render()}},["✕"])])]);
+      if(S.edRow!=l.id)return h("tr",{class:"ro"},[h("td",{},[itDate(l.data)]),h("td",{},[l.desc||"—"]),h("td",{class:"num"},[eur(l.costo)]),h("td",{},[pen(l.id)])]);
+      return h("tr",{class:"edr"},[
+        h("td",{},[h("input",{type:"date",value:l.data||"",onchange:function(e){l.data=e.target.value;persist()}})]),
+        h("td",{},[h("input",{value:l.desc||"",onchange:function(e){l.desc=e.target.value;persist()}})]),
+        h("td",{style:"width:110px"},[h("input",{type:"number",step:"0.01",min:"0",value:l.costo,onchange:function(e){l.costo=parseFloat(e.target.value)||0;persist()}})]),
+        h("td",{class:"rb2"},[okb(),h("button",{class:"d rbtn",title:"Elimina",onclick:function(){if(!confirm("Eliminare «"+(l.desc||"lavorazione")+"»?"))return;m.lavorazioni=m.lavorazioni.filter(function(x){return x.id!=l.id});S.edRow=null;persist();render()}},["✕"])])]);
     });
-    var d=h("input",{type:"date",value:today()}),ds=h("input",{placeholder:"Lavorazione eseguita"}),co=h("input",{type:"number",step:"0.01",min:"0",placeholder:"Costo €"});
-    var ob=orMonoBox(m);
-    function add(){var t=ds.value.trim();if(!t){ds.focus();return}newJob(m);m.lavorazioni.push({id:uid(),data:d.value||today(),desc:t,costo:parseFloat(co.value)||0});persist();orAdd(ob.inp.value,{mid:m.id});render()}
-    ds.addEventListener("keydown",function(e){if(e.key=="Enter")add()});
     var tot=m.lavorazioni.reduce(function(s,l){return s+(Number(l.costo)||0)},0);
-    body.appendChild(h("div",{class:"wrap",style:"margin-top:12px"},[h("table",{class:"lt"},[h("thead",{},[h("tr",{},[h("th",{},["Data"]),h("th",{},["Lavorazione"]),h("th",{},["Costo €"]),h("th")])]),h("tbody",{},rows.length?rows:[h("tr",{},[h("td",{colspan:"4",class:"mu"},["Nessuna lavorazione registrata."])])])])]));
+    body.appendChild(h("div",{class:"wrap",style:"margin-top:12px"},[h("table",{class:"lt"},[h("thead",{},[h("tr",{},[h("th",{},["Data"]),h("th",{},["Lavorazione"]),h("th",{class:"num"},["Costo"]),h("th")])]),h("tbody",{},rows.length?rows:[h("tr",{},[h("td",{colspan:"4",class:"mu"},["Nessuna lavorazione registrata."])])])])]));
     body.appendChild(h("div",{class:"tot"},["Totale lavorazioni: "+eur(tot)]));
-    body.appendChild(h("div",{class:"row",style:"margin-top:12px"},[d,ds,co,h("button",{class:"p",onclick:add},[st==2?"Nuovo lavoro":"Aggiungi"])]));
+    var NL=S.newL&&S.newL.mid==m.id?S.newL:(S.newL={mid:m.id,data:today(),r:[{d:"",c:""}]});
+    var ob=orMonoBox(m),nlBox=h("div"),nlBtn=h("button",{class:"p",onclick:addL});
+    function nlLbl(){var n=NL.r.filter(function(x){return x.d.trim()}).length;nlBtn.textContent=(st==2?"Nuovo lavoro":"Aggiungi")+(n>1?" ("+n+" voci)":"")}
+    function nlRows(focus){nlBox.textContent="";NL.r.forEach(function(x,i){
+      var d=h("input",{placeholder:"Lavorazione eseguita",value:x.d}),co=h("input",{type:"number",step:"0.01",min:"0",placeholder:"Costo €",value:x.c,class:"nl-c"});
+      d.addEventListener("input",function(){x.d=d.value;nlLbl()});co.addEventListener("input",function(){x.c=co.value});
+      d.addEventListener("keydown",function(e){if(e.key=="Enter"){e.preventDefault();co.focus()}});
+      co.addEventListener("keydown",function(e){if(e.key=="Enter"){e.preventDefault();if(!x.d.trim()){d.focus();return}if(i==NL.r.length-1)NL.r.push({d:"",c:""});nlRows(i+1)}});
+      nlBox.appendChild(h("div",{class:"nl-r"},[d,co,NL.r.length>1?h("button",{class:"rbtn",title:"Togli la riga",onclick:function(){NL.r.splice(i,1);nlRows();nlLbl()}},["✕"]):h("span")]));
+      if(focus===i)d.focus()})}
+    function addL(){var R=NL.r.filter(function(x){return x.d.trim()});if(!R.length){var f=nlBox.querySelector("input");if(f)f.focus();return}
+      newJob(m);R.forEach(function(x){m.lavorazioni.push({id:uid(),data:NL.data||today(),desc:x.d.trim(),costo:parseFloat(x.c)||0})});persist();orAdd(ob.inp.value,{mid:m.id});S.newL=null;render()}
+    var nlD=h("input",{type:"date",value:NL.data,onchange:function(e){NL.data=e.target.value||today()}});
+    nlRows();nlLbl();
+    body.appendChild(h("div",{class:"addbox"},[h("div",{class:"addbox-h"},[h("strong",{},[st==2?"＋ Nuovo lavoro":"＋ Aggiungi lavorazioni"]),nlD]),nlBox,
+      h("div",{class:"row",style:"justify-content:space-between;margin-top:8px"},[h("button",{class:"lnk",onclick:function(){NL.r.push({d:"",c:""});nlRows(NL.r.length-1);nlLbl()}},["+ altra riga"]),nlBtn])]));
     body.appendChild(ob.el);
     m.acconti=m.acconti||[];
     var ver=somma(m.acconti,"importo");
-    var arows=m.acconti.slice().sort(function(a,b){return a.data<b.data?1:-1}).map(function(a){return h("tr",{},[
-      h("td",{},[lk?itDate(a.data):h("input",{type:"date",value:a.data||"",onchange:function(e){a.data=e.target.value;persist();render()}})]),
-      h("td",{},[lk?(a.nota||"—"):h("input",{value:a.nota||"",placeholder:"Nota (contanti, bonifico…)",onchange:function(e){a.nota=e.target.value;persist()}})]),
-      h("td",{style:"width:110px"},[lk?eur(a.importo):h("input",{type:"number",step:"0.01",min:"0",value:a.importo,onchange:function(e){a.importo=parseFloat(e.target.value)||0;persist();render()}})]),
-      h("td",{},[lk?null:h("button",{class:"d",onclick:function(){m.acconti=m.acconti.filter(function(x){return x.id!=a.id});persist();render()}},["✕"])])])});
+    var arows=m.acconti.slice().sort(function(a,b){return a.data<b.data?1:-1}).map(function(a){
+      if(S.edRow!=a.id)return h("tr",{class:"ro"},[h("td",{},[itDate(a.data)]),h("td",{},[a.nota||"—"]),h("td",{class:"num"},[eur(a.importo)]),h("td",{},[pen(a.id)])]);
+      return h("tr",{class:"edr"},[
+      h("td",{},[h("input",{type:"date",value:a.data||"",onchange:function(e){a.data=e.target.value;persist()}})]),
+      h("td",{},[h("input",{value:a.nota||"",placeholder:"Nota (contanti, bonifico…)",onchange:function(e){a.nota=e.target.value;persist()}})]),
+      h("td",{style:"width:110px"},[h("input",{type:"number",step:"0.01",min:"0",value:a.importo,onchange:function(e){a.importo=parseFloat(e.target.value)||0;persist()}})]),
+      h("td",{class:"rb2"},[okb(),h("button",{class:"d rbtn",title:"Elimina",onclick:function(){if(!confirm("Eliminare l'acconto di "+eur(a.importo)+"?"))return;m.acconti=m.acconti.filter(function(x){return x.id!=a.id});S.edRow=null;persist();render()}},["✕"])])])});
     var ad=h("input",{type:"date",value:today()}),an=h("input",{placeholder:"Nota (contanti, bonifico…)"}),ai=h("input",{type:"number",step:"0.01",min:"0",placeholder:"Importo €"});
     var addAcc=function(){var v=parseFloat(ai.value);if(!(v>0)){ai.focus();return}m.acconti.push({id:uid(),data:ad.value||today(),nota:an.value.trim(),importo:v});persist();render()};
     [an,ai].forEach(function(x){x.addEventListener("keydown",function(e){if(e.key=="Enter")addAcc()})});
     body.appendChild(h("h2",{},["Acconti e saldo"]));
-    body.appendChild(h("div",{class:"wrap"},[h("table",{class:"lt"},[h("thead",{},[h("tr",{},[h("th",{},["Data"]),h("th",{},["Nota"]),h("th",{},["Importo €"]),h("th")])]),h("tbody",{},arows.length?arows:[h("tr",{},[h("td",{colspan:"4",class:"mu"},["Nessun acconto versato."])])])])]));
-    if(!lk)body.appendChild(h("div",{class:"row",style:"margin-top:12px"},[ad,an,ai,h("button",{class:"p",onclick:addAcc},["Aggiungi acconto"])]));
+    body.appendChild(h("div",{class:"wrap"},[h("table",{class:"lt"},[h("thead",{},[h("tr",{},[h("th",{},["Data"]),h("th",{},["Nota"]),h("th",{class:"num"},["Importo"]),h("th")])]),h("tbody",{},arows.length?arows:[h("tr",{},[h("td",{colspan:"4",class:"mu"},["Nessun acconto versato."])])])])]));
+    body.appendChild(h("div",{class:"addbox"},[h("div",{class:"addbox-h"},[h("strong",{},["＋ Aggiungi acconto"])]),h("div",{class:"row"},[ad,an,ai,h("button",{class:"p",onclick:addAcc},["Aggiungi"])])]));
     var res=Math.round((tot-ver)*100)/100;
     var fin=res>0?h("div",{style:"color:var(--dn);font-weight:700;font-size:1.1rem"},["Da saldare: "+eur(res)]):res==0?h("div",{style:"color:var(--gl);font-weight:700;font-size:1.1rem"},["Saldato ✓"]):h("div",{style:"font-weight:700;font-size:1.1rem"},["Acconti in eccesso: "+eur(-res)]);
     body.appendChild(h("div",{class:"card",style:"margin:16px 0 0;text-align:right"},[h("div",{class:"mu"},["Totale lavorazioni: "+eur(tot)]),h("div",{class:"mu"},["Incassato: "+eur(ver)]),fin,h("div",{},[siJobBtn(c,m,m),faJobBtn(c,m,m)])]));
@@ -1511,7 +1539,7 @@ function settingsView(){
   prev();return [box];
 }
 /* ===================== VERSIONE ===================== */
-var APP_VERSION="27";
+var APP_VERSION="28";
 (function(){
   var b=document.getElementById("ver"),nuova=null;
   function show(){b.classList.toggle("new",!!nuova);b.innerHTML=nuova?'<span class="vd">v'+APP_VERSION+' → v'+nuova+' · Aggiorna</span><span class="vm">↻ v'+nuova+'</span>':"v"+APP_VERSION;b.title=nuova?"È disponibile la versione "+nuova+": tocca per aggiornare":"Versione "+APP_VERSION+" (la più recente)"}
@@ -2076,6 +2104,56 @@ function faSetView(){
   return box}
 /* ===================== FINE FATTURE ===================== */
 
+
+/* ===================== ACCORPA MONOPATTINI ===================== */
+function mgJob(m){return {stato:m.stato||0,dataApertura:m.dataApertura||"",dataFine:m.dataFine||"",dataConsegna:m.dataConsegna||"",lavorazioni:(m.lavorazioni||[]).slice(),acconti:(m.acconti||[]).slice(),migrato:m.migrato}}
+function mgVuoto(j){return !(j.lavorazioni||[]).length&&!(j.acconti||[]).length}
+function mgPlan(k,d){
+  var A=mgJob(k),B=mgJob(d),cur,o=null,remap=null,txt=[];
+  function lbl(j){return (j.stato==2?"Consegnato il "+itDate(j.dataConsegna):"Lavoro "+(j.stato==1?"da consegnare":"aperto"))+" ("+eur(somma(j.lavorazioni,"costo"))+")"}
+  if(A.stato<2&&B.stato<2){cur=A;cur.lavorazioni=A.lavorazioni.concat(B.lavorazioni);cur.acconti=A.acconti.concat(B.acconti);
+    if(B.dataApertura&&(!A.dataApertura||B.dataApertura<A.dataApertura))cur.dataApertura=B.dataApertura;cur.stato=Math.min(A.stato,B.stato);if(cur.stato==0)cur.dataFine="";
+    remap=[B.dataApertura,A.dataApertura,cur.dataApertura];txt.push("I due lavori aperti diventano uno solo: "+cur.lavorazioni.length+" lavorazioni, "+eur(somma(cur.lavorazioni,"costo")))}
+  else{if(B.stato<2)cur=B;else if(A.stato<2)cur=A;else cur=(A.dataConsegna||"")>=(B.dataConsegna||"")?A:B;o=cur===A?B:A;
+    txt.push(lbl(cur)+" → "+(cur.stato<2?"resta il lavoro attuale":"resta come ultimo lavoro"));if(mgVuoto(o))o=null;else txt.push(lbl(o)+" → va nello storico")}
+  var sto=o?[o]:[];sto.forEach(function(j){j.stato=2;j.id=uid();j.migrato=true});
+  var ns=(d.storico||[]).length;if(ns)txt.push(ns+(ns==1?" lavoro":" lavori")+" dallo storico dell'altro → nello storico");
+  txt.push("Targa, note, ordini, avvisi, schede e fatture collegate → sul monopattino che resta");
+  return {cur:cur,sto:sto,remap:remap,txt:txt}}
+function mgDo(c,k,d,nome){
+  var P=mgPlan(k,d),cur=P.cur,old=d.id;
+  k.nome=nome||k.nome;if(!k.targa&&d.targa)k.targa=d.targa;
+  var nt=[k.note,d.note].map(function(x){return (x||"").trim()}).filter(Boolean);k.note=nt.filter(function(x,i){return nt.indexOf(x)==i}).join(" · ");
+  k.caricatore=!!(k.caricatore||d.caricatore);
+  ["stato","dataApertura","dataFine","dataConsegna","lavorazioni","acconti"].forEach(function(f){k[f]=cur[f]});if(cur.migrato)k.migrato=true;
+  k.storico=(k.storico||[]).concat(d.storico||[]).concat(P.sto).sort(function(a,b){return (a.dataConsegna||"")<(b.dataConsegna||"")?-1:1});
+  c.monopattini=c.monopattini.filter(function(x){return x.id!=old});
+  function ap(v){return P.remap&&(v||"")==(P.remap[0]||"")||P.remap&&(v||"")==(P.remap[1]||"")?P.remap[2]:v}
+  var chO=false,chF=false,chS=false,chA=false;
+  (S.ordini||[]).forEach(function(o){if(o.mid==old){o.mid=k.id;chO=true}});
+  avList().forEach(function(a){if(a.mid==old){a.mid=k.id;chA=true}});
+  FA.list.forEach(function(f){var L=f.lavoro;if(L&&(L.mid==old||L.mid==k.id)&&L.cid==c.id){var w=L.mid==old;L.mid=k.id;var n=ap(L.ap);if(n!==L.ap){L.ap=n;w=true}if(w){L.desc=k.nome;chF=true}}});
+  S.schede.forEach(function(x){var L=x.lavoro;if(x.mono&&x.mono.id==old){x.mono={id:k.id,nome:k.nome,targa:k.targa||""};chS=true}if(L&&(L.mid==old||L.mid==k.id)&&L.cid==c.id){var w=L.mid==old;L.mid=k.id;var n=ap(L.ap);if(n!==L.ap){L.ap=n;w=true}if(w){L.desc=k.nome;chS=true}}});
+  persist();if(chO)persistOr();if(chA)persistOff();if(chF)persistFa();if(chS)persistSi();
+  S.tab=k.id;S.edRow=null;S.newL=null}
+function mgOpen(c,k){
+  var O=(c.monopattini||[]).filter(function(x){return x.id!=k.id});if(!O.length)return;
+  var b=document.querySelector(".dsheet-bg");if(b)b.remove();
+  var bg=h("div",{class:"dsheet-bg mg",onclick:function(e){if(e.target===bg){bg.remove();expSync()}}}),box=h("div",{class:"mg-box",role:"dialog","aria-label":"Accorpa monopattini"});
+  var sel=h("select",{},O.map(function(x){return h("option",{value:x.id},[(x.nome||"Monopattino")+" · "+(x.stato==2?"consegnato "+itDate(x.dataConsegna):x.stato==1?"da consegnare":"aperto")])}));
+  var nomi=h("div"),prev=h("div",{class:"mg-prev"}),pick=k.nome;
+  function draw(){var d=O.find(function(x){return x.id==sel.value});nomi.textContent="";
+    [k.nome,d.nome].filter(function(n,i,a){return n&&a.indexOf(n)==i}).forEach(function(n){var r=h("input",{type:"radio",name:"mgn",onchange:function(){pick=n}});r.checked=n==pick;nomi.appendChild(h("label",{class:"chk mg-n"},[r,n]))});
+    if([k.nome,d.nome].indexOf(pick)<0){pick=k.nome;draw();return}
+    prev.textContent="";mgPlan(k,d).txt.forEach(function(t){prev.appendChild(h("div",{},[t]))})}
+  sel.onchange=draw;
+  box.appendChild(h("h2",{style:"margin:4px 0 12px"},["Accorpa con «"+(k.nome||"Monopattino")+"»"]));
+  box.appendChild(h("div",{class:"mg-l"},["Unisci con"]));box.appendChild(sel);
+  box.appendChild(h("div",{class:"mg-l"},["Nome da tenere"]));box.appendChild(nomi);
+  box.appendChild(h("div",{class:"mg-l"},["Cosa succede"]));box.appendChild(prev);
+  box.appendChild(h("div",{class:"row",style:"justify-content:flex-end;margin-top:14px"},[h("button",{onclick:function(){bg.remove();expSync()}},["Annulla"]),h("button",{class:"p",onclick:function(){var d=O.find(function(x){return x.id==sel.value});bg.remove();mgDo(c,k,d,pick);expSync();render()}},["Accorpa"])]));
+  draw();bg.appendChild(box);document.body.appendChild(bg);expSync()}
+/* ===================== FINE ACCORPA ===================== */
 /* ===================== SCHEDE INTERVENTO (report lavori per il cliente) =====================
    Dati su Firestore: "schede". Nasce dal lavoro (righe importate, testo interno conservato) o da sola.
    «Converti in fattura» la trasforma nella bozza di fattura: da lì le voci si correggono nella fattura. */
